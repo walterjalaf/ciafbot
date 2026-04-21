@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIAF · Playbook de Marketing</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-card: #141414;
+    --bg-card-hover: #1a1a1a;
+    --border: #222;
+    --accent: #4263eb;
+    --accent-soft: #4263eb22;
+    --text: #fff;
+    --text-dim: #888;
+    --text-faint: #555;
+    --warn: #fbbf24;
+    --success: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 60px 24px; }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 40px;
+    margin-bottom: 60px;
+  }
+  .brand {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, #888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub { font-size: 18px; color: var(--text-dim); max-width: 720px; }
+
+  nav.toc {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+  }
+  nav.toc h3 {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+  nav.toc ol {
+    list-style: none;
+    counter-reset: toc;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  nav.toc li {
+    counter-increment: toc;
+    position: relative;
+    padding-left: 28px;
+  }
+  nav.toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  nav.toc a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.15s;
+  }
+  nav.toc a:hover { color: var(--accent); }
+
+  section {
+    margin-bottom: 72px;
+    scroll-margin-top: 24px;
+  }
+  section .num {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 32px 0 16px;
+    color: var(--text);
+  }
+  h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 20px 0 8px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  p { color: #ccc; margin-bottom: 14px; }
+  p strong { color: #fff; }
+
+  .lead {
+    font-size: 17px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+  }
+  .card.accent {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-card) 60%);
+  }
+  .card-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .card-meta .tag {
+    background: #222;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .card-meta .tag.pillar-velocidad { background: #1e3a8a; color: #93c5fd; }
+  .card-meta .tag.pillar-claridad { background: #3b0764; color: #d8b4fe; }
+  .card-meta .tag.pillar-tranquilidad { background: #064e3b; color: #6ee7b7; }
+  .card-meta .tag.pillar-crecimiento { background: #78350f; color: #fcd34d; }
+
+  .post-text {
+    background: #0f0f0f;
+    border-left: 3px solid var(--accent);
+    padding: 18px 20px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #e0e0e0;
+    margin: 12px 0;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .visual-direction {
+    background: #1a1a1a;
+    border: 1px dashed #333;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--text-dim);
+    margin: 10px 0;
+  }
+  .visual-direction strong { color: var(--warn); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #1a1a1a;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: #fff; }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+  }
+  .pillar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .pillar-card .pillar-num {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .pillar-card h3 { font-size: 22px; margin: 0 0 8px; }
+  .pillar-card p { font-size: 14px; margin-bottom: 0; }
+
+  .tagline-box {
+    background: #0f0f0f;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .tagline-box .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .tagline-box .tagline {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #4263eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .tagline-box .usage {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  .one-pager {
+    background: #fafafa;
+    color: #1a1a1a;
+    border-radius: 12px;
+    padding: 40px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    margin: 20px 0;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+  .one-pager h3 {
+    color: #0f172a;
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  .one-pager .op-sub {
+    color: #475569;
+    font-style: italic;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #0f172a;
+  }
+  .one-pager h4 {
+    color: #1e3a8a;
+    font-size: 13px;
+    margin: 18px 0 8px;
+    letter-spacing: 2px;
+  }
+  .one-pager p, .one-pager li {
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .one-pager ul { padding-left: 20px; margin: 8px 0; }
+
+  .hashtag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .hashtag-cloud span {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #a0a0a0;
+  }
+  .hashtag-cloud span.core { background: var(--accent-soft); border-color: var(--accent); color: #bfd4ff; }
+
+  footer {
+    text-align: center;
+    padding: 48px 24px 24px;
+    color: var(--text-faint);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .container { padding: 40px 18px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 26px; }
+    .one-pager { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="brand">CIAF · Playbook de Marketing</div>
+    <h1>Tu administración<br/>al día, todos los días.</h1>
+    <p class="hero-sub">Propuesta de valor, tono de marca, contenido listo para publicar y calendario editorial — todo en un solo documento para alinear al equipo y arrancar ya.</p>
+  </header>
+
+  <nav class="toc">
+    <h3>Contenido</h3>
+    <ol>
+      <li><a href="#posicionamiento">Reposicionamiento y taglines</a></li>
+      <li><a href="#pilares">4 pilares de contenido</a></li>
+      <li><a href="#web">Refresh homepage web</a></li>
+      <li><a href="#linkedin">LinkedIn Rotman · 8 posts</a></li>
+      <li><a href="#instagram">Instagram CIAF · 8 posts</a></li>
+      <li><a href="#one-pager">One-pager comercial</a></li>
+      <li><a href="#calendario">Calendario editorial</a></li>
+      <li><a href="#hashtags">Hashtags y SEO</a></li>
+    </ol>
+  </nav>
+
+  <!-- SECTION 1: POSICIONAMIENTO -->
+  <section id="posicionamiento">
+    <div class="num">PARTE 01</div>
+    <h2>Reposicionamiento</h2>
+    <p class="lead">CIAF deja de ser "un estudio más" y se posiciona como la consultora moderna de San Juan: misma confianza profesional, velocidad de fintech.</p>
+
+    <div class="tagline-box">
+      <div class="label">Tagline principal · Hero web</div>
+      <div class="tagline">Tu administración al día, todos los días.</div>
+      <div class="usage">Homepage · firma de mail · propuestas</div>
+    </div>
+
+    <div class="tagline-box">
+      <div class="label">Tagline técnico · B2B</div>
+      <div class="tagline">Administración profesional con IA aplicada. Cerramos tu mes el día 5.</div>
+      <div class="usage">LinkedIn · propuestas comerciales · ventas</div>
+    </div>
+
+    <div class="tagline-box">
+      <div class="label">Tagline emocional · B2C</div>
+      <div class="tagline">Dejá de perder plata entre factura y factura.</div>
+      <div class="usage">Instagram · WhatsApp · flyers</div>
+    </div>
+
+    <div class="card accent">
+      <h4>Mensaje madre de la marca</h4>
+      <p style="font-size: 17px; line-height: 1.7;">"CIAF no es un estudio contable. Es tu equipo administrativo interno — con toda la disciplina de un contador y la velocidad de la tecnología. Cargamos tus facturas en minutos, cerramos tu mes semanas antes, y te damos el reporte en vivo que antes tenías que esperar hasta fin de mes."</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PILARES -->
+  <section id="pilares">
+    <div class="num">PARTE 02</div>
+    <h2>4 Pilares de contenido</h2>
+    <p class="lead">Toda publicación de CIAF cae en uno de estos 4 pilares. Si no cae, no se publica.</p>
+
+    <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+      <div class="pillar-card" style="border-left: 3px solid #3b82f6;">
+        <span class="pillar-num">PILAR 1</span>
+        <h3>Velocidad</h3>
+        <p>Diferenciar contra estudios lentos. Mostrar el tiempo real.</p>
+      </div>
+      <div class="pillar-card" style="border-left: 3px solid #a855f7;">
+        <span class="pillar-num">PILAR 2</span>
+        <h3>Claridad</h3>
+        <p>Mostrar control, dashboards, visibilidad de datos.</p>
+      </div>
+      <div class="pillar-card" style="border-left: 3px solid #10b981;">
+        <span class="pillar-num">PILAR 3</span>
+        <h3>Tranquilidad</h3>
+        <p>Vender confianza sin vender. Compliance, ARCA, respaldo.</p>
+      </div>
+      <div class="pillar-card" style="border-left: 3px solid #f59e0b;">
+        <span class="pillar-num">PILAR 4</span>
+        <h3>Crecimiento</h3>
+        <p>Atraer dueños que quieren escalar sin ahogarse en back-office.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WEB -->
+  <section id="web">
+    <div class="num">PARTE 03</div>
+    <h2>Refresh homepage web</h2>
+    <p class="lead">Reescritura del hero de ciafconsultora.com y secciones clave. Listo para pasar al dev web.</p>
+
+    <h3>Hero principal</h3>
+    <div class="card accent">
+      <h4>H1</h4>
+      <p style="font-size: 26px; font-weight: 700; color: #fff;">Tu administración al día, todos los días.</p>
+      <h4 style="margin-top: 20px;">Subtítulo</h4>
+      <p>Somos tu departamento administrativo interno. Con profesionales matriculados, procesos certificados y tecnología propia que te entrega resultados en vivo.</p>
+      <h4 style="margin-top: 20px;">CTAs</h4>
+      <p><strong>[Botón principal]</strong> Agendar diagnóstico gratuito · 15 min<br/>
+      <strong>[Botón secundario]</strong> Ver cómo trabajamos</p>
+    </div>
+
+    <h3>Los 3 números que nos definen</h3>
+    <div class="grid-3">
+      <div class="pillar-card" style="text-align: center;">
+        <div style="font-size: 40px; font-weight: 800; color: var(--accent);">5</div>
+        <p style="margin: 0;">días para cerrar tu mes contable</p>
+      </div>
+      <div class="pillar-card" style="text-align: center;">
+        <div style="font-size: 40px; font-weight: 800; color: var(--accent);">4.200+</div>
+        <p style="margin: 0;">facturas/mes procesadas en vivo</p>
+      </div>
+      <div class="pillar-card" style="text-align: center;">
+        <div style="font-size: 40px; font-weight: 800; color: var(--accent);">25+</div>
+        <p style="margin: 0;">empresas sanjuaninas confían</p>
+      </div>
+    </div>
+
+    <h3>Sección "Por qué CIAF" — 3 cards</h3>
+    <div class="grid-3">
+      <div class="pillar-card">
+        <h4 style="color: #93c5fd;">Velocidad real</h4>
+        <p>Tu factura procesada en minutos, no días. Vos tomás decisiones antes, no después.</p>
+      </div>
+      <div class="pillar-card">
+        <h4 style="color: #d8b4fe;">Control en vivo</h4>
+        <p>Dashboard con tu caja, tus gastos y tu margen. Sin esperar al cierre mensual.</p>
+      </div>
+      <div class="pillar-card">
+        <h4 style="color: #6ee7b7;">Tranquilidad fiscal</h4>
+        <p>Contadores matriculados responsables. Compliance ARCA, IVA e IIBB automatizado.</p>
+      </div>
+    </div>
+
+    <h3>Sección "Cómo trabajamos" — 4 pasos</h3>
+    <div class="card">
+      <p><strong>1.</strong> Nos contás tu operación. Diagnóstico gratis.</p>
+      <p><strong>2.</strong> Diseñamos tu circuito administrativo a medida.</p>
+      <p><strong>3.</strong> Embebemos equipo CIAF + tecnología propia.</p>
+      <p style="margin-bottom: 0;"><strong>4.</strong> Vos te dedicás a tu negocio. Nosotros al resto.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LINKEDIN -->
+  <section id="linkedin">
+    <div class="num">PARTE 04</div>
+    <h2>LinkedIn Rotman · 8 posts</h2>
+    <p class="lead">Tono profesional, primera persona, sin cursilería. 1 post por semana, martes 8:30am.</p>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 01</span>
+        <span class="tag pillar-velocidad">Velocidad</span>
+        <span class="tag">Reflexión</span>
+      </div>
+      <div class="post-text">Llevo 10 años viendo PyMEs cerrar su mes contable el día 18, 20, a veces el 25.
+
+Se aceptó como ley de gravedad: "los balances se atrasan".
+
+Pero pensalo. ¿De qué te sirve saber que perdiste plata en marzo, cuando recién te enterás el 25 de abril?
+
+A esa altura ya pasaron 5 semanas de decisiones tomadas a ciegas.
+
+Hoy en CIAF estamos cerrando meses de nuestros clientes el día 5 del mes siguiente. No porque trabajemos más horas. Porque cambiamos el proceso.
+
+La pregunta para los dueños de PyMEs no es "¿cuándo me llega el balance?".
+Es "¿cuándo llega tarde el balance para ser útil?".
+
+#Administración #PyMEs #SanJuan</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 02</span>
+        <span class="tag pillar-claridad">Claridad</span>
+        <span class="tag">Insight accionable</span>
+      </div>
+      <div class="post-text">Le pregunté a 10 dueños de gastronomía en San Juan cuál era su food cost de la semana pasada.
+
+9 me dijeron "hay que esperar al cierre del mes".
+1 me dijo "creo que alrededor del 32%, pero no estoy seguro".
+
+Ninguno me dio un número exacto.
+
+Si no sabés cuánto estás gastando en materia prima esta semana, no estás manejando un restaurante. Estás jugando a las apuestas con tu propia plata.
+
+El food cost bien medido vale 2 puntos de margen. En un local de facturación media, son USD 6.000 al año.
+
+La tecnología para medirlo en tiempo real existe. El dato está en cada factura que te manda el proveedor. El problema no es la información. El problema es cuándo llega.
+
+#Gastronomía #Rentabilidad #Management</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 03</span>
+        <span class="tag pillar-tranquilidad">Tranquilidad</span>
+        <span class="tag">Mini-caso</span>
+      </div>
+      <div class="post-text">Caso real, sin nombres.
+
+Cliente nuestro recibió una inspección de ARCA. Pidieron 40 facturas específicas de los últimos 6 meses.
+
+Se las mostramos en 4 minutos. Cuatro.
+
+El inspector se fue. Sin observaciones.
+
+Ese mismo cliente, 3 años atrás, en una inspección similar tardó 8 horas, involucró a 3 personas internas y terminó con ajustes menores por no poder encontrar comprobantes a tiempo.
+
+La diferencia no fue el esfuerzo. Fue el sistema.
+
+Tu trazabilidad fiscal no se construye el día de la inspección. Se construye cada vez que cargás una factura.
+
+#Compliance #ARCA #PyMEs</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 04</span>
+        <span class="tag pillar-velocidad">Velocidad</span>
+        <span class="tag">Provocación</span>
+      </div>
+      <div class="post-text">¿Cuánto tiempo pasa entre que tu proveedor te entrega una factura y la ve tu contador?
+
+En la mayoría de las PyMEs que audito: 3 a 7 días.
+
+En las empresas que ya trabajan con un flujo digital: 3 a 7 minutos.
+
+No son más grandes. No tienen más presupuesto. No tienen mejores contadores.
+
+Tienen un proceso diferente.
+
+#Productividad #Transformación</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 05</span>
+        <span class="tag pillar-crecimiento">Crecimiento</span>
+        <span class="tag">Diagnóstico</span>
+      </div>
+      <div class="post-text">La mayoría de los dueños de PyMEs creen que su cuello de botella está en ventas.
+
+En el 60% de los casos que veo, está en administración.
+
+No es que les falte venta. Es que cada vez que crecen, se les llena de quilombo: facturas sin cargar, proveedores sin pagar a tiempo, bancos sin conciliar, empleados sin recibos.
+
+Cuando la administración no escala, el crecimiento te ahoga.
+
+La pregunta honesta que les hago: si mañana facturás el doble, ¿tu back-office banca?
+
+#Crecimiento #Escalar #PyMEs</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 06</span>
+        <span class="tag pillar-claridad">Claridad</span>
+        <span class="tag">Educativo</span>
+      </div>
+      <div class="post-text">3 indicadores que todo dueño de PyME debería ver TODOS los lunes:
+
+1️⃣ Caja operativa (cuánto tengo para los próximos 30 días)
+2️⃣ Margen de contribución semanal (qué productos/servicios me dejan plata real)
+3️⃣ Cuentas por pagar vs por cobrar (el gap que define si dormís tranquilo)
+
+La mayoría los ve una vez al mes. O al trimestre. O nunca.
+
+No es por falta de datos. Los datos están en tu banco, en tu POS, en tu facturador. Están desconectados.
+
+Conectarlos no es un proyecto de IT. Es una decisión de management.
+
+#Finanzas #PyMEs</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 07</span>
+        <span class="tag pillar-velocidad">Velocidad</span>
+        <span class="tag">Storytelling</span>
+      </div>
+      <div class="post-text">Hace 5 años, cuando un cliente nos mandaba una factura por WhatsApp, alguien del equipo la recibía, la imprimía, la pasaba a Excel, la cargaba al sistema contable, la archivaba.
+
+10 minutos por factura. Multiplicado por 200 facturas al mes, por 20 clientes.
+
+666 horas al mes.
+
+Hoy ese mismo flujo lo hace un bot con IA en 30 segundos. Nuestro equipo quedó libre para lo que no se puede automatizar: pensar, consultar, acompañar.
+
+No despedimos a nadie. Los liberamos del trabajo más monótono para hacer el trabajo más valioso.
+
+La tecnología no reemplaza contadores. Libera contadores.
+
+#IAAplicada #Futuro #Contabilidad</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 08</span>
+        <span class="tag pillar-tranquilidad">Tranquilidad</span>
+        <span class="tag">Autoridad técnica</span>
+      </div>
+      <div class="post-text">La gente me pregunta si "la IA" ya reemplaza a un contador.
+
+Respuesta corta: no.
+Respuesta larga: todavía no, y probablemente nunca del todo.
+
+Lo que la IA hace bien hoy: leer una factura, extraer datos, validar contra ARCA, detectar duplicados, clasificar según historial.
+
+Lo que la IA no hace: decidir tratamiento impositivo en casos grises, interpretar un cambio normativo, responder una consulta legal, firmar un balance ante el organismo fiscal.
+
+Mi lectura: el contador del futuro no pelea contra la IA. La usa como quien usa una calculadora o Excel. Herramientas que amplifican al profesional, no que lo reemplazan.
+
+En CIAF ya lo estamos probando con resultados concretos.
+
+#IA #Contadores #Profesión</div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INSTAGRAM -->
+  <section id="instagram">
+    <div class="num">PARTE 05</div>
+    <h2>Instagram CIAF · 8 posts</h2>
+    <p class="lead">Tono cliente-final, visual, cercano. 2 posts/semana + 1 reel/quincena + stories diarias.</p>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 01 · REEL</span>
+        <span class="tag pillar-velocidad">Velocidad</span>
+      </div>
+      <div class="visual-direction"><strong>Visual:</strong> Split screen. Izquierda: pila de papeles, lapicera, calculadora, reloj acelerado marcando 3 días. Derecha: WhatsApp → check → Contabilium. Reloj marca 5 minutos.<br/><strong>Texto sobre video:</strong> "Así cargábamos una factura en 2020 · Así la cargamos en 2026"</div>
+      <div class="post-text">De 3 días a 5 minutos. No es magia. Es sistema.
+👉 CIAF: tu administración al día, todos los días.
+
+#SanJuan #PyMEs #Automatización #Contabilidad</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 02 · CARRUSEL 5 PLACAS</span>
+        <span class="tag pillar-claridad">Claridad</span>
+      </div>
+      <div class="visual-direction">
+        <strong>Placa 1:</strong> "5 cosas que tu contador debería poder decirte HOY"<br/>
+        <strong>Placa 2:</strong> "1. Cuánto tenés en caja · y para cuánto te alcanza"<br/>
+        <strong>Placa 3:</strong> "2. Qué productos te dan margen real · y cuáles te lo comen"<br/>
+        <strong>Placa 4:</strong> "3. Qué clientes pagan a tiempo · y cuáles no"<br/>
+        <strong>Placa 5:</strong> "Si la respuesta es 'te lo paso a fin de mes', necesitás otro sistema. 👉 DM"
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 03 · IMAGEN</span>
+        <span class="tag pillar-tranquilidad">Tranquilidad</span>
+      </div>
+      <div class="visual-direction"><strong>Visual:</strong> Foto behind-the-scenes de mesa de reunión con dos contadores CIAF sonrientes + pantalla con dashboard.</div>
+      <div class="post-text">Cuando llega la inspección de ARCA, tenés dos opciones:
+
+1. Pánico, 3 horas buscando papeles, café frío.
+2. Abrir una pantalla y mostrar todo en 30 segundos.
+
+Nosotros trabajamos para la segunda. 🎯
+
+#Compliance #SanJuan #TranquilidadFiscal</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 04 · REEL TESTIMONIAL</span>
+        <span class="tag pillar-crecimiento">Crecimiento</span>
+      </div>
+      <div class="visual-direction"><strong>Visual:</strong> Dueño de cliente CIAF (Parador o DANPE con consentimiento) hablando a cámara 30 seg.<br/><strong>Guión sugerido:</strong> "Antes, yo no sabía cuánto estaba gastando en el local hasta el 20 del mes siguiente. Hoy lo veo en mi celular todas las mañanas. Cambiamos el proceso con CIAF y… básicamente dormimos mejor."</div>
+      <div class="post-text">Cuando los números están claros, las decisiones también. 💼
+
+#ClientesCIAF #CasosDeÉxito</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 05 · CARRUSEL 5 PLACAS</span>
+        <span class="tag pillar-crecimiento">Crecimiento</span>
+      </div>
+      <div class="visual-direction">
+        <strong>Placa 1:</strong> "Tu PyME no está frenada por ventas. Está frenada por administración."<br/>
+        <strong>Placa 2:</strong> "Síntoma 1: Te enterás de los problemas una vez por mes."<br/>
+        <strong>Placa 3:</strong> "Síntoma 2: Tu contador te pasa Excel por mail."<br/>
+        <strong>Placa 4:</strong> "Síntoma 3: Cuando vas a crecer, pensás 'tengo que contratar a alguien'."<br/>
+        <strong>Placa 5:</strong> "Hay otra forma. Hablemos. 👉"
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 06 · CITA</span>
+        <span class="tag pillar-velocidad">Velocidad</span>
+      </div>
+      <div class="visual-direction"><strong>Visual:</strong> Fondo minimalista color corporativo CIAF. Cita grande.</div>
+      <div class="post-text">"El mejor balance mensual del mundo es inútil si llega cuando el mes ya pasó."
+
+— Andrés Rotman, CIAF</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 07 · REEL "DÍA EN LA VIDA"</span>
+        <span class="tag">Branding equipo</span>
+      </div>
+      <div class="visual-direction"><strong>Visual:</strong> 15 seg. Equipo CIAF trabajando, pantallas con dashboards, alguien en reunión con cliente, café, sonrisas.<br/><strong>Texto encima:</strong> "Lunes en CIAF · 22 empresas con su administración al día antes del mediodía."</div>
+      <div class="post-text">Así arranca la semana en nuestro equipo. 💻☕
+
+#CIAFdaily #EquipoCIAF</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag">POST 08 · ANUNCIO DIRECTO</span>
+        <span class="tag pillar-crecimiento">Captación</span>
+      </div>
+      <div class="visual-direction"><strong>Visual:</strong> Placa llamativa, fondo oscuro, texto amarillo.<br/><strong>Texto grande:</strong> "¿Sabés cuánto ganaste la semana pasada?"<br/><strong>Sub:</strong> "Si tu respuesta es 'hay que esperar al cierre', tu administración está en el siglo pasado."<br/><strong>CTA:</strong> "Diagnóstico gratuito · 15 min · DM"</div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: ONE-PAGER -->
+  <section id="one-pager">
+    <div class="num">PARTE 06</div>
+    <h2>One-pager comercial</h2>
+    <p class="lead">Para mandar por mail o WhatsApp a prospects. 1 carilla. Lista para imprimir o compartir como PDF.</p>
+
+    <div class="one-pager">
+      <h3>CIAF · Consultora Integral</h3>
+      <p class="op-sub">Tu administración al día, todos los días.</p>
+
+      <h4>EL PROBLEMA QUE RESOLVEMOS</h4>
+      <p>PyMEs que toman decisiones a ciegas porque su administración va 3 semanas atrasada.</p>
+
+      <h4>LO QUE HACEMOS</h4>
+      <ul>
+        <li>Tu departamento administrativo tercerizado</li>
+        <li>Carga de facturas en minutos vía bot WhatsApp</li>
+        <li>Dashboard financiero en vivo</li>
+        <li>Cumplimiento ARCA, IVA, IIBB automatizado</li>
+        <li>Liquidación de sueldos y laboral completo</li>
+      </ul>
+
+      <h4>POR QUÉ NOSOTROS</h4>
+      <ul>
+        <li>25+ PyMEs sanjuaninas confían en nosotros</li>
+        <li>Contadores matriculados (CPCESJ)</li>
+        <li>Tecnología propia con IA aplicada</li>
+        <li>Cerramos tu mes contable el día 5</li>
+      </ul>
+
+      <h4>CONTACTO</h4>
+      <p>📞 +54 264-661-7939<br/>
+      ✉ ciafconsultora@gmail.com<br/>
+      🌐 ciafconsultora.com<br/>
+      📍 Pedro de Valdivia Este 370, San Juan</p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: CALENDARIO -->
+  <section id="calendario">
+    <div class="num">PARTE 07</div>
+    <h2>Calendario editorial</h2>
+    <p class="lead">Primer mes de lanzamiento. Después la cadencia es sostenida: 1 post/semana LinkedIn · 2/semana Instagram · 3-4 stories/semana.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Semana</th>
+          <th>LinkedIn (Rotman)</th>
+          <th>Instagram (CIAF)</th>
+          <th>Otras acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>Post 01 — Velocidad · martes</td>
+          <td>Reel 01 — 3 días vs 5 min · miércoles</td>
+          <td>Refresh homepage web</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Post 02 — Food cost · martes</td>
+          <td>Carrusel 02 · jueves</td>
+          <td>Mandar one-pager a 10 prospects</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Post 03 — Caso ARCA · martes</td>
+          <td>Post 03 — Inspección ARCA · jueves</td>
+          <td>Grabar video testimonial cliente</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td>Post 04 — Provocación · jueves</td>
+          <td>Reel 04 (testimonial) · martes + Reel 07 (día en la vida) · viernes</td>
+          <td>Anuncio diagnóstico gratis</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Cadencia sostenida (post-lanzamiento)</h3>
+    <ul style="list-style: none; padding: 0;">
+      <li style="padding: 10px 0; border-bottom: 1px solid var(--border);"><strong>LinkedIn Rotman:</strong> 1 post/semana · martes 8:30am</li>
+      <li style="padding: 10px 0; border-bottom: 1px solid var(--border);"><strong>Instagram feed:</strong> 2 posts/semana + 1 reel cada 15 días</li>
+      <li style="padding: 10px 0; border-bottom: 1px solid var(--border);"><strong>Instagram stories:</strong> 3-4/semana · behind-the-scenes, tips cortos, equipo</li>
+      <li style="padding: 10px 0;"><strong>Post colaborativo con clientes:</strong> 1/mes · requiere autorización</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 8: HASHTAGS -->
+  <section id="hashtags">
+    <div class="num">PARTE 08</div>
+    <h2>Hashtags y SEO</h2>
+    <p class="lead">Sistema de hashtags por capa de identidad y keywords para posicionar la web en búsquedas locales.</p>
+
+    <h3>Hashtags core (siempre presentes)</h3>
+    <div class="hashtag-cloud">
+      <span class="core">#CIAF</span>
+      <span class="core">#ConsultoraIntegral</span>
+      <span class="core">#CiafConsultora</span>
+      <span class="core">#SanJuan</span>
+    </div>
+
+    <h3>Temáticos</h3>
+    <div class="hashtag-cloud">
+      <span>#PyMEs</span>
+      <span>#Administración</span>
+      <span>#Contabilidad</span>
+      <span>#Impuestos</span>
+      <span>#Management</span>
+      <span>#Finanzas</span>
+    </div>
+
+    <h3>Verticales</h3>
+    <div class="hashtag-cloud">
+      <span>#Gastronomía</span>
+      <span>#Construcción</span>
+      <span>#Retail</span>
+      <span>#Minería</span>
+      <span>#EstacionesDeServicio</span>
+    </div>
+
+    <h3>Territoriales</h3>
+    <div class="hashtag-cloud">
+      <span>#PyMEArgentina</span>
+      <span>#SanJuanArgentina</span>
+      <span>#EmprenderSanJuan</span>
+      <span>#CuyoEmprende</span>
+    </div>
+
+    <h3>Tendencia / Tech</h3>
+    <div class="hashtag-cloud">
+      <span>#IAAplicada</span>
+      <span>#Automatización</span>
+      <span>#Transformación</span>
+      <span>#FinTech</span>
+    </div>
+
+    <h3>Keywords SEO para web (targeting San Juan)</h3>
+    <div class="card">
+      <p>• "consultora contable San Juan"</p>
+      <p>• "outsourcing administrativo PyME"</p>
+      <p>• "contador para restaurante San Juan"</p>
+      <p>• "automatización facturas ARCA"</p>
+      <p>• "cierre contable mensual San Juan"</p>
+      <p>• "estudio contable gastronomía San Juan"</p>
+      <p style="margin-bottom: 0;">• "liquidación de sueldos San Juan"</p>
+    </div>
+  </section>
+
+  <footer>
+    CIAF Consultora Integral · Playbook de Marketing · Abril 2026<br/>
+    <a href="index.html">← Volver al índice</a> · <a href="CIAF_Automatizacion_Facturas_Directorio.html">Ver presentación directorio</a>
+  </footer>
+
+</div>
+
+</body>
+</html>

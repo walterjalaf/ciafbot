@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CIAF · Flujo de carga de facturas con IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2.5rem 2rem;
+    background: #fafaf7;
+    font-family: 'Inter', sans-serif;
+    color: #1e1e1e;
+  }
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem; font-weight: 700;
+    margin: 0 0 0.25rem;
+    color: #1971c2;
+  }
+  .subtitle {
+    color: #6b7280; font-size: 1rem; margin-bottom: 0.5rem;
+  }
+  .toolbar {
+    display: flex; gap: 0.75rem; margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.5rem 1rem; border-radius: 0.5rem;
+    background: white; border: 1px solid #d1d5db;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85rem;
+    color: #374151; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { background: #f3f4f6; }
+  .btn-primary { background: #1971c2; color: white; border-color: #1971c2; }
+
+  .container {
+    max-width: 1400px; margin: 0 auto;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+
+  .capa {
+    margin-bottom: 2rem;
+  }
+  .capa-title {
+    font-family: 'Caveat', cursive; font-size: 1.8rem; font-weight: 700;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .capa-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+    background: #1971c2; color: white; font-family: 'Inter'; font-size: 0.9rem; font-weight: 800;
+  }
+  .capa-divider {
+    height: 2px; flex: 1; background: repeating-linear-gradient(90deg, #d1d5db 0, #d1d5db 6px, transparent 6px, transparent 12px);
+    margin-left: 1rem;
+  }
+
+  .row {
+    display: flex; gap: 0.75rem; align-items: stretch;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .row-center { justify-content: center; }
+
+  .box {
+    background: white;
+    border: 2px solid #1e1e1e;
+    border-radius: 0.75rem;
+    padding: 0.9rem 1rem;
+    min-width: 150px; flex: 1;
+    position: relative;
+    box-shadow: 2px 3px 0 rgba(0,0,0,0.08);
+    transition: transform 0.15s;
+  }
+  .box:hover { transform: translateY(-2px); }
+
+  .box-title {
+    font-family: 'Caveat', cursive; font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 0.2rem; line-height: 1.1;
+  }
+  .box-sub {
+    font-size: 0.75rem; color: #6b7280; line-height: 1.3;
+  }
+  .box-icon {
+    font-size: 1.5rem; margin-bottom: 0.25rem;
+  }
+
+  .box.blue { background: #e7f5ff; border-color: #1971c2; }
+  .box.blue .box-title { color: #1971c2; }
+
+  .box.purple { background: #f3f0ff; border-color: #7048e8; }
+  .box.purple .box-title { color: #7048e8; }
+
+  .box.green { background: #ebfbee; border-color: #2f9e44; }
+  .box.green .box-title { color: #2f9e44; }
+
+  .box.amber { background: #fff9db; border-color: #d9a441; }
+  .box.amber .box-title { color: #b7791f; }
+
+  .box.red { background: #ffe3e3; border-color: #e03131; }
+  .box.red .box-title { color: #e03131; }
+
+  .box.orange { background: #ffe8cc; border-color: #e8590c; }
+  .box.orange .box-title { color: #e8590c; }
+
+  .box.gray { background: #f1f3f5; border-color: #495057; }
+  .box.gray .box-title { color: #495057; }
+
+  .diamond {
+    background: #fff9db;
+    border: 2px solid #d9a441;
+    padding: 1rem 1.5rem;
+    transform: rotate(0deg);
+    border-radius: 1rem;
+    text-align: center;
+    min-width: 220px;
+    font-family: 'Caveat', cursive; font-size: 1.4rem; font-weight: 700;
+    color: #b7791f;
+    position: relative;
+    box-shadow: 2px 3px 0 rgba(0,0,0,0.08);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .diamond::before {
+    content: '?'; position: absolute; left: 0.5rem; top: 0.25rem;
+    font-size: 1.5rem; color: #d9a441; opacity: 0.5;
+  }
+
+  .arrow-down {
+    text-align: center; color: #495057;
+    font-family: 'Caveat', cursive; font-size: 1.8rem;
+    margin: -0.25rem 0;
+    font-weight: 700;
+  }
+  .arrow-down::before { content: '↓'; }
+
+  .label-arrow {
+    text-align: center;
+    font-family: 'Caveat', cursive; font-size: 1.1rem;
+    color: #495057;
+    margin-top: -0.3rem;
+  }
+
+  .three-paths {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem; margin-top: 0.5rem;
+  }
+
+  .branch-labels {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    font-family: 'Caveat', cursive;
+    text-align: center;
+    color: #495057;
+    font-size: 1.1rem; font-weight: 600;
+    margin-top: -0.25rem;
+  }
+
+  .note {
+    font-family: 'Caveat', cursive; font-size: 1.1rem;
+    color: #6b7280; margin-top: 0.25rem; font-style: italic;
+  }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    margin-top: 2rem; padding: 1rem 1.25rem;
+    background: #f9fafb; border-radius: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .legend-swatch {
+    width: 1.25rem; height: 1.25rem; border-radius: 0.25rem;
+    border: 2px solid;
+  }
+
+  .decision-panel {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-top: 1rem;
+    padding: 1.25rem;
+    background: #f9fafb;
+    border: 2px dashed #d1d5db;
+    border-radius: 0.75rem;
+  }
+  .decision-item {
+    background: white; padding: 0.75rem; border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+  }
+  .decision-item strong {
+    display: block; color: #1971c2; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;
+  }
+  .decision-item .q {
+    font-family: 'Caveat', cursive; font-size: 1.15rem; color: #1e1e1e; line-height: 1.2;
+  }
+
+  @media print {
+    body { background: white; padding: 1rem; }
+    .toolbar { display: none; }
+    .container { box-shadow: none; border: none; }
+  }
+
+  @media (max-width: 768px) {
+    .three-paths, .branch-labels { grid-template-columns: 1fr; }
+    .decision-panel { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Flujo de carga de facturas con IA</h1>
+<div class="subtitle">CIAF · Directorio · Abril 2026</div>
+
+<div class="toolbar">
+  <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir / PDF</button>
+  <a class="btn" href="index.html?slide=4">← Volver a la presentación (diapositiva 5)</a>
+</div>
+
+<div class="container">
+
+<!-- ========== CAPA 1 · INGESTA ========== -->
+<div class="capa">
+  <div class="capa-title"><span class="capa-num" style="background:#1971c2">1</span> Ingesta <span class="capa-divider"></span></div>
+
+  <!-- Canal principal -->
+  <div class="row row-center">
+    <div class="box blue" style="max-width: 600px; border-width: 3px; box-shadow: 3px 4px 0 rgba(25,113,194,0.2);">
+      <div class="box-icon" style="font-size: 2rem;">📱</div>
+      <div class="box-title" style="font-size: 1.6rem;">WhatsApp Bot</div>
+      <div class="box-sub" style="font-size: 0.85rem;">Canal principal · 1 número central · todos los clientes</div>
+    </div>
+  </div>
+
+  <!-- Canales secundarios -->
+  <div class="row row-center" style="margin-top: 0.5rem;">
+    <div class="box gray" style="opacity: 0.7; min-width: 120px; flex: 0 1 200px;"><div class="box-icon">📧</div><div class="box-title">Email</div><div class="box-sub">facturas@ciaf.com.ar</div></div>
+    <div class="box gray" style="opacity: 0.7; min-width: 120px; flex: 0 1 200px;"><div class="box-icon">🖥️</div><div class="box-title">Portal web</div><div class="box-sub">drag &amp; drop</div></div>
+    <div class="box gray" style="opacity: 0.7; min-width: 120px; flex: 0 1 200px;"><div class="box-icon">🔌</div><div class="box-title">API</div><div class="box-sub">clientes con ERP propio</div></div>
+  </div>
+
+  <div class="arrow-down"></div>
+
+  <!-- Lógica inteligente del Bot -->
+  <div class="row row-center">
+    <div class="box blue" style="max-width: 800px;">
+      <div class="box-icon">🧠</div>
+      <div class="box-title" style="font-size: 1.5rem;">Lógica inteligente del Bot</div>
+      <div class="box-sub" style="font-size: 0.8rem; line-height: 1.7; margin-top: 0.5rem;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.5rem;">
+          <div>👤 Identifica al cliente por número de WhatsApp registrado (lookup en tabla <code style="background:rgba(25,113,194,0.15); padding:0.1rem 0.3rem; border-radius:0.2rem;">clients</code>)</div>
+          <div>🏪 Si el número tiene múltiples sucursales → menú interactivo ("¿Parador / Buffet / Super Chimbas?")</div>
+          <div>📄 Detecta si la imagen es factura, remito, ticket o comprobante de pago (pre-triage visual)</div>
+          <div>✅ Responde al instante: "Recibido ✓ — procesando factura de [proveedor]"</div>
+          <div>🎙️ Si mandan audio o texto → lo interpreta como instrucción ("esta es de Coca-Cola, cargar a insumos")</div>
+          <div>🕐 Maneja horarios: fuera de hora → encola y notifica "procesaremos mañana 8am"</div>
+          <div>🔁 Deduplica en tiempo real: imagen repetida → "ya la tenemos cargada, ID #1234"</div>
+          <div>🔑 Sabe quién sube: encargado, dueño o empleado delegado (permisos por rol)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-down"></div>
+
+<!-- DEDUP -->
+<div class="row row-center" style="align-items: center;">
+  <div class="diamond">¿Hash ya existe?</div>
+  <div style="font-family: 'Caveat', cursive; font-size: 1.2rem; color: #e03131;">→ sí</div>
+  <div class="box red" style="max-width: 240px; flex: 0 1 240px;">
+    <div class="box-title">RECHAZO</div>
+    <div class="box-sub">ya cargada el DD/MM — devuelve ID original</div>
+  </div>
+</div>
+
+<div class="arrow-down"></div>
+
+<!-- ========== CAPA 2 · TRIAGE ========== -->
+<div class="capa">
+  <div class="capa-title"><span class="capa-num" style="background:#d9a441">2</span> Triage documental <span class="capa-divider"></span></div>
+
+  <div class="row row-center">
+    <div class="diamond" style="min-width: 320px;">Tipo de documento</div>
+  </div>
+
+  <div class="branch-labels" style="margin-top: 0.75rem;">
+    <div>factura oficial ↓</div>
+    <div>remito ↓</div>
+    <div>movimiento en efectivo ↓</div>
+  </div>
+
+  <div class="three-paths">
+    <div class="box green">
+      <div class="box-icon">✅</div>
+      <div class="box-title">Factura oficial</div>
+      <div class="box-sub">tiene CAE → sigue al pipeline</div>
+    </div>
+    <div class="box amber">
+      <div class="box-icon">📋</div>
+      <div class="box-title">Remito</div>
+      <div class="box-sub">archiva · espera la factura oficial</div>
+    </div>
+    <div class="box red">
+      <div class="box-icon">💵</div>
+      <div class="box-title">Pago en negro</div>
+      <div class="box-sub">libro auxiliar interno · NO Contabilium</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-down"></div>
+
+<!-- ========== CAPAS 3, 4, 5 · PROCESAMIENTO ========== -->
+<div class="capa">
+  <div class="capa-title"><span class="capa-num" style="background:#7048e8">3·4·5</span> Validación ARCA + IA + Clasificación contable <span class="capa-divider"></span></div>
+
+  <!-- Paso 3 — ARCA -->
+  <div class="row">
+    <div class="box purple" style="flex: 1;">
+      <div class="box-icon">🏛️</div>
+      <div class="box-title">ARCA Web Service (ex-AFIP)</div>
+      <div class="box-sub">Consulta en tiempo real contra los WS de factura electrónica de ARCA</div>
+    </div>
+    <div class="label-arrow" style="flex: 0 0 auto; align-self: center; padding: 0 0.25rem;">→</div>
+    <!-- Paso 4 — IA -->
+    <div class="box purple" style="flex: 1;">
+      <div class="box-icon">🤖</div>
+      <div class="box-title">IA (Gemini 2.0 Flash)</div>
+      <div class="box-sub">Solo actúa si ARCA no pudo resolver algún campo</div>
+    </div>
+    <div class="label-arrow" style="flex: 0 0 auto; align-self: center; padding: 0 0.25rem;">→</div>
+    <!-- Paso 5 — Clasificación -->
+    <div class="box purple" style="flex: 1;">
+      <div class="box-icon">🧠</div>
+      <div class="box-title">Clasificación contable automática</div>
+      <div class="box-sub">Asigna cuenta contable + centro de costo</div>
+    </div>
+  </div>
+
+  <!-- Detalle técnico de cada paso -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem;">
+    <!-- Detalle ARCA -->
+    <div style="background: #f3f0ff; border: 1px dashed #7048e8; border-radius: 0.5rem; padding: 0.75rem; font-size: 0.72rem; color: #4c566a; line-height: 1.5;">
+      <div style="font-weight: 700; color: #7048e8; margin-bottom: 0.3rem;">¿Qué es?</div>
+      <div>Servicio web SOAP/REST de ARCA (antes AFIP) que valida CAE, QR, CUIT emisor y condición fiscal.</div>
+      <div style="font-weight: 700; color: #7048e8; margin-top: 0.4rem; margin-bottom: 0.3rem;">¿Cómo se conecta?</div>
+      <div>Certificado digital de CIAF + CUIT representado + token/sign por sesión.</div>
+      <div style="font-weight: 700; color: #7048e8; margin-top: 0.4rem; margin-bottom: 0.3rem;">¿Qué valida?</div>
+      <div>Existencia del CAE, vigencia, match con QR, padrón proveedor (monotributo/RI/exento), percepciones IIBB.</div>
+      <div style="font-weight: 700; color: #2f9e44; margin-top: 0.5rem;">✓ Si ARCA confirma todo → NO necesita IA (directo a clasificación)</div>
+    </div>
+    <!-- Detalle IA -->
+    <div style="background: #f3f0ff; border: 1px dashed #7048e8; border-radius: 0.5rem; padding: 0.75rem; font-size: 0.72rem; color: #4c566a; line-height: 1.5;">
+      <div style="font-weight: 700; color: #7048e8; margin-bottom: 0.3rem;">¿Cuándo se activa?</div>
+      <div>QR ilegible, factura sin código QR (pre-2020), campos cortados en la foto.</div>
+      <div style="font-weight: 700; color: #7048e8; margin-top: 0.4rem; margin-bottom: 0.3rem;">¿Qué hace?</div>
+      <div>OCR de la imagen → extrae campos → LLM valida coherencia (proveedor, montos, IVA, fecha).</div>
+      <div style="font-weight: 700; color: #7048e8; margin-top: 0.4rem; margin-bottom: 0.3rem;">Output</div>
+      <div>Cada campo con un <strong>confidence score</strong> (0.0 a 1.0).</div>
+      <div style="font-weight: 700; color: #7048e8; margin-top: 0.4rem; margin-bottom: 0.3rem;">Costo</div>
+      <div>USD 0.0006 por factura procesada.</div>
+    </div>
+    <!-- Detalle Clasificación -->
+    <div style="background: #f3f0ff; border: 1px dashed #7048e8; border-radius: 0.5rem; padding: 0.75rem; font-size: 0.72rem; color: #4c566a; line-height: 1.5;">
+      <div style="font-weight: 700; color: #7048e8; margin-bottom: 0.3rem;">¿Cómo funciona?</div>
+      <div>Usa tabla <code style="background:rgba(112,72,232,0.12); padding:0.1rem 0.3rem; border-radius:0.2rem;">invoice_account_mappings</code> (cliente × proveedor × rubro → cuenta).</div>
+      <div style="font-weight: 700; color: #7048e8; margin-top: 0.4rem; margin-bottom: 0.3rem;">Auto (confidence 1.0)</div>
+      <div>Si el par (cliente, proveedor) tiene ≥5 cargas previas con misma cuenta → automático.</div>
+      <div style="font-weight: 700; color: #7048e8; margin-top: 0.4rem; margin-bottom: 0.3rem;">Revisión (confidence 0.5)</div>
+      <div>Proveedor nuevo → va a revisión humana.</div>
+      <div style="font-weight: 700; color: #2f9e44; margin-top: 0.5rem;">🔁 Cada corrección humana alimenta el mapping → el sistema aprende.</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-down"></div>
+
+<!-- ========== CAPA 6 · ROUTING ========== -->
+<div class="capa">
+  <div class="capa-title"><span class="capa-num" style="background:#e8590c">6</span> Routing por confidence <span class="capa-divider"></span></div>
+
+  <div class="row row-center">
+    <div class="diamond" style="min-width: 300px;">Score global</div>
+  </div>
+
+  <!-- Explicación Score Global + SLA -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.75rem 0;">
+    <div style="background: #fff9db; border: 1px dashed #d9a441; border-radius: 0.5rem; padding: 0.75rem; font-size: 0.72rem; color: #4c566a; line-height: 1.5;">
+      <div style="font-weight: 700; color: #b7791f; margin-bottom: 0.3rem; font-family: 'Caveat', cursive; font-size: 1.1rem;">¿Qué es el Score Global?</div>
+      <div>Promedio ponderado del confidence de cada campo: <strong>CAE</strong> (peso 3), <strong>montos</strong> (peso 2), <strong>cuenta contable</strong> (peso 2), <strong>proveedor</strong> (peso 1).</div>
+      <div style="margin-top: 0.3rem;">Se calcula automáticamente al terminar la capa 3·4·5.</div>
+      <div style="margin-top: 0.3rem;">Se muestra en el dashboard del operador CIAF como: <strong>barra de color</strong> (verde/amarillo/rojo) + número decimal.</div>
+    </div>
+    <div style="background: #ffe8cc; border: 1px dashed #e8590c; border-radius: 0.5rem; padding: 0.75rem; font-size: 0.72rem; color: #4c566a; line-height: 1.5;">
+      <div style="font-weight: 700; color: #e8590c; margin-bottom: 0.3rem; font-family: 'Caveat', cursive; font-size: 1.1rem;">¿Qué es el SLA?</div>
+      <div><strong>Service Level Agreement:</strong> tiempo máximo entre que llega la factura y queda cargada en destino.</div>
+      <div style="margin-top: 0.3rem; color: #2f9e44;"><strong>Auto (≥0.95):</strong> SLA &lt; 2 min — sin intervención, cliente recibe confirmación por WhatsApp.</div>
+      <div style="color: #b7791f;"><strong>Revisión (0.70–0.95):</strong> SLA &lt; 30 min — operador CIAF revisa en pantalla, 1 click confirma/corrige.</div>
+      <div style="color: #e03131;"><strong>Auditoría (&lt;0.70):</strong> SLA &lt; 24 hs — contador senior analiza, puede contactar al cliente.</div>
+    </div>
+  </div>
+
+  <div class="branch-labels" style="margin-top: 0.5rem;">
+    <div>≥ 0.95 (80%)</div>
+    <div>0.70 – 0.95 (15%)</div>
+    <div>&lt; 0.70 (5%)</div>
+  </div>
+
+  <div class="three-paths">
+    <div class="box green">
+      <div class="box-icon">⚡</div>
+      <div class="box-title">Auto-carga</div>
+      <div class="box-sub">sin humano · SLA &lt; 2 min</div>
+    </div>
+    <div class="box amber">
+      <div class="box-icon">👤</div>
+      <div class="box-title">Revisión rápida</div>
+      <div class="box-sub">operador embebido · 1 click · SLA &lt; 30 min</div>
+    </div>
+    <div class="box orange">
+      <div class="box-icon">🔍</div>
+      <div class="box-title">Auditoría completa</div>
+      <div class="box-sub">analista CIAF · SLA &lt; 24 hs</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-down"></div>
+
+<!-- ========== CAPA 7 · SINKS ========== -->
+<div class="capa">
+  <div class="capa-title"><span class="capa-num" style="background:#2f9e44">7</span> Entrega a sistemas externos <span class="capa-divider"></span></div>
+
+  <div class="row row-center">
+    <div class="box gray" style="max-width: 520px;">
+      <div class="box-icon">🔀</div>
+      <div class="box-title">Router de Sinks</div>
+      <div class="box-sub">configuración por cliente · elige qué destinos usa</div>
+    </div>
+  </div>
+
+  <div class="arrow-down"></div>
+
+  <div class="three-paths">
+    <div class="box green">
+      <div class="box-icon">📊</div>
+      <div class="box-title">CONTABILIUM</div>
+      <div class="box-sub">enviamos a su sistema de IA de ingesta<br><strong>+ polling API</strong> para verificar carga</div>
+    </div>
+    <div class="box green">
+      <div class="box-icon">📦</div>
+      <div class="box-title">TOTEAT (stock)</div>
+      <div class="box-sub">POST /products/stock-in<br><strong>+ GET validación</strong> del stock</div>
+    </div>
+    <div class="box green">
+      <div class="box-icon">➕</div>
+      <div class="box-title">OTROS destinos</div>
+      <div class="box-sub">Xubio · Tango · Fudo · Excel · ERP<br><strong>1 adapter por vendor</strong></div>
+    </div>
+  </div>
+
+  <div class="arrow-down"></div>
+
+  <div class="row row-center">
+    <div class="box orange" style="max-width: 620px;">
+      <div class="box-icon">⚠️</div>
+      <div class="box-title">Verificación de sincronización</div>
+      <div class="box-sub">si no confirma en 6 horas → alerta a analista + ticket de excepción</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-down"></div>
+
+<!-- ========== CAPA 8 · FEEDBACK ========== -->
+<div class="capa">
+  <div class="capa-title"><span class="capa-num" style="background:#e8590c">8</span> Feedback + observabilidad <span class="capa-divider"></span></div>
+
+  <div class="row">
+    <div class="box orange">
+      <div class="box-icon">🔁</div>
+      <div class="box-title">Feedback loop</div>
+      <div class="box-sub">cada corrección actualiza mappings · el modelo aprende por cliente</div>
+    </div>
+    <div class="box orange">
+      <div class="box-icon">📊</div>
+      <div class="box-title">Dashboard directorio</div>
+      <div class="box-sub">SLA · tasa auto-carga · P&amp;L por cliente · proveedores ruidosos</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LEYENDA ========== -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch" style="background:#e7f5ff; border-color:#1971c2;"></div> Ingesta</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#fff9db; border-color:#d9a441;"></div> Decisión</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#f3f0ff; border-color:#7048e8;"></div> Procesamiento IA</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#ebfbee; border-color:#2f9e44;"></div> OK / Entrega</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#ffe8cc; border-color:#e8590c;"></div> Alerta / Excepción</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#ffe3e3; border-color:#e03131;"></div> Rechazo</div>
+</div>
+
+<!-- ========== DECISIONES ========== -->
+<h2 style="font-family:'Caveat',cursive; font-size:2rem; color:#1971c2; margin-top: 2.5rem; margin-bottom: 0.5rem;">4 decisiones arquitectónicas para el mediano plazo</h2>
+<div class="decision-panel" style="grid-template-columns: 1fr 1fr;">
+  <div class="decision-item">
+    <strong>Decisión 1 — Infraestructura WhatsApp</strong>
+    <div class="q">¿Un número central compartido (más simple, menor costo) o un número por cluster de clientes (más privacidad, permite escalar a marca blanca)?</div>
+    <div style="font-size: 0.7rem; color: #6b7280; margin-top: 0.4rem; line-height: 1.4;"><strong>Impacto:</strong> define si podemos ofrecer el bot como producto SaaS a otros estudios contables.</div>
+  </div>
+  <div class="decision-item">
+    <strong>Decisión 2 — Ownership del modelo IA</strong>
+    <div class="q">¿Usamos solo Gemini como LLM externo (menor costo, dependencia Google) o entrenamos un modelo fine-tuned propio (mayor inversión, IP propia, independencia)?</div>
+    <div style="font-size: 0.7rem; color: #6b7280; margin-top: 0.4rem; line-height: 1.4;"><strong>Impacto:</strong> determina si nuestro accuracy mejora solo con datos propios y si podemos venderlo como servicio.</div>
+  </div>
+  <div class="decision-item">
+    <strong>Decisión 3 — Grado de autonomía del pipeline</strong>
+    <div class="q">¿El threshold de auto-carga (hoy 0.95) lo fija CIAF globalmente, o cada cliente puede elegir su nivel de riesgo (ej: acepta 0.85 porque prefiere velocidad)?</div>
+    <div style="font-size: 0.7rem; color: #6b7280; margin-top: 0.4rem; line-height: 1.4;"><strong>Impacto:</strong> define la matriz de responsabilidad fiscal. Si el cliente baja el threshold y hay error → ¿quién responde?</div>
+  </div>
+  <div class="decision-item">
+    <strong>Decisión 4 — Apertura de la plataforma</strong>
+    <div class="q">¿CIAF mantiene el pipeline como herramienta interna, o lo abre como API/plataforma para que otros estudios contables lo usen (modelo B2B2B)?</div>
+    <div style="font-size: 0.7rem; color: #6b7280; margin-top: 0.4rem; line-height: 1.4;"><strong>Impacto:</strong> cambia el modelo de negocio de "consultora con tech" a "tech company con consultora". Requiere inversión en multi-tenancy, billing, onboarding self-service.</div>
+  </div>
+</div>
+
+</div>
+
+<footer style="text-align:center; color:#9ca3af; font-size:0.75rem; margin-top:2rem;">
+  CIAF Consultora Integral · Confidencial · v1.0
+</footer>
+
+</body>
+</html>
