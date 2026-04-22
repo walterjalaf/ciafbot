@@ -201,7 +201,7 @@
 
 <!-- ================ SLIDE 1 · COVER ================ -->
 <section class="slide active" data-idx="0">
-  <div class="slide-num">01 / 11</div>
+  <div class="slide-num">01 / 15</div>
   <div class="flex flex-col justify-center flex-1">
     <div class="chip bg-blue-500/20 text-blue-300 mb-8" style="width:fit-content;">Propuesta estratégica · Confidencial</div>
     <div style="font-size: 5.5rem; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: white;">
@@ -213,7 +213,7 @@
 
 <!-- ================ SLIDE 2 · VOLUMEN ================ -->
 <section class="slide" data-idx="1">
-  <div class="slide-num">02 / 11</div>
+  <div class="slide-num">02 / 15</div>
   <div class="slide-label" style="color: #60a5fa;">El problema</div>
   <div class="flex flex-col justify-center flex-1">
     <div class="slide-title">Hoy cargamos facturas a mano.</div>
@@ -238,9 +238,144 @@
   </div>
 </section>
 
-<!-- ================ SLIDE 3 · PROPUESTA ================ -->
+<!-- ================ SLIDE 3 · ARQUITECTURA ================ -->
 <section class="slide" data-idx="2">
-  <div class="slide-num">03 / 11</div>
+  <div class="slide-num">03 / 15</div>
+  <div class="slide-label" style="color: #fbbf24;">Arquitectura</div>
+  <div class="flex flex-col justify-center flex-1">
+    <div class="slide-title" style="font-size: 2.75rem;">3 decisiones de <span class="grad-amber">arquitectura</span>.</div>
+    <div class="text-lg text-slate-400 mt-2">USD 2,52/mes es una consecuencia, no la razón. Elegimos por diseño.</div>
+
+    <div class="grid grid-cols-3 gap-6 mt-10">
+      <div class="clickable-kpi" onclick="openModal('modalArquitectura')">
+        <div class="kpi-card" style="border: 1px solid rgba(251,191,36,0.3); height: 100%;">
+          <div class="text-lg font-black text-white">Bot first</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">El cuello de botella es <span style="color: #fbbf24; font-weight: 700;">recibir y clasificar</span>, no cargar. Los 4,2 min/factura se gastan antes de Contabilium.</div>
+          <div class="text-xs text-slate-500 mt-3" style="font-style: italic;">Cualquier solución que no resuelve recepción, no resuelve nada.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalArquitectura')">
+        <div class="kpi-card" style="border: 1px solid rgba(251,191,36,0.3); height: 100%;">
+          <div class="text-lg font-black text-white">Orquestación, no reinvención</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">ARCA tiene la verdad fiscal. Contabilium el plan contable. Toteat el stock. CIAF <span style="color: #fbbf24; font-weight: 700;">orquesta los 3</span> en el momento justo.</div>
+          <div class="text-xs text-slate-500 mt-3" style="font-style: italic;">Ningún producto vertical conoce cliente + proveedor + contador.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalArquitectura')">
+        <div class="kpi-card" style="border: 1px solid rgba(251,191,36,0.3); height: 100%;">
+          <div class="text-lg font-black text-white">Feedback loop = el activo</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">La tabla de mapeos alimentada por correcciones humanas es lo <span style="color: #fbbf24; font-weight: 700;">único que gana valor</span> con el tiempo. 50.000+ pares en 18 meses.</div>
+          <div class="text-xs text-slate-500 mt-3" style="font-style: italic;">Imposible de transferir. Imposible de replicar. El foso defensivo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-card mt-6" style="padding: 1rem 1.5rem; text-align: center; border: 1px solid rgba(251,191,36,0.3);">
+      <div class="grid grid-cols-3 gap-4 text-sm text-slate-300">
+        <div><span style="color: #fbbf24; font-weight: 700;">Simplicidad:</span> Bot, API vs ARCA, LLM opcional, tabla de mapeos, 3 sinks.</div>
+        <div><span style="color: #fbbf24; font-weight: 700;">Reversibilidad:</span> Cambiar Gemini por Claude en una tarde. Reemplazar ingesta en un sprint.</div>
+        <div><span style="color: #fbbf24; font-weight: 700;">Aprendizaje barato:</span> 6 semanas para validar. Si falla, 6 semanas aprendidas.</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <span class="text-xs opacity-70 clickable-kpi" style="color: #fbbf24;" onclick="openModal('modalArquitectura')">click para ver detalle completo →</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 4 · POR QUÉ WHATSAPP ================ -->
+<section class="slide" data-idx="3">
+  <div class="slide-num">04 / 15</div>
+  <div class="slide-label" style="color: #60a5fa;">Canal de entrada</div>
+  <div class="flex flex-col justify-center flex-1">
+    <div class="slide-title" style="font-size: 2.75rem;">¿Por qué WhatsApp y no <span class="grad-blue">una plataforma web</span>?</div>
+    <div class="text-lg text-slate-400 mt-2">WhatsApp no es una limitación a superar; es la interfaz correcta para este usuario.</div>
+
+    <div class="grid grid-cols-3 gap-6 mt-10">
+      <div class="clickable-kpi" onclick="openModal('modalWhatsApp')">
+        <div class="kpi-card" style="border: 1px solid rgba(96,165,250,0.3); height: 100%;">
+          <div class="text-xs font-bold uppercase tracking-wider mb-3" style="color: #f87171; letter-spacing: 0.15em;">Variante 1 · descartada</div>
+          <div class="text-lg font-black text-white">Usuario por proveedor</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">El proveedor factura a <span style="color: #f87171; font-weight: 700;">200+ clientes distintos</span>. No tiene incentivo para usar tu plataforma. Y ARCA ya tiene los datos.</div>
+          <div class="text-xs text-slate-500 mt-3" style="font-style: italic;">Pedirle que suba a un portal = duplicar trabajo que ARCA ya hace.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalWhatsApp')">
+        <div class="kpi-card" style="border: 1px solid rgba(96,165,250,0.3); height: 100%;">
+          <div class="text-xs font-bold uppercase tracking-wider mb-3" style="color: #f87171; letter-spacing: 0.15em;">Variante 2 · descartada</div>
+          <div class="text-lg font-black text-white">Portal web para 29 clientes</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">El encargado está en la cocina, no en una PC. <span style="color: #f87171; font-weight: 700;">Onboarding: 300-580 hs</span> consumidas en adopción = borrás las 297 hs que prometiste liberar.</div>
+          <div class="text-xs text-slate-500 mt-3" style="font-style: italic;">Si el cliente clasifica facturas, le devolvés el trabajo que pagó para no hacer.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalWhatsApp')">
+        <div class="kpi-card" style="border: 1px solid rgba(52,211,153,0.3); height: 100%;">
+          <div class="text-xs font-bold uppercase tracking-wider mb-3" style="color: #34d399; letter-spacing: 0.15em;">Secuencia correcta</div>
+          <div class="text-lg font-black text-white">Plataforma después, no antes</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">Validar canal <span style="color: #34d399;">→</span> feedback loop <span style="color: #34d399;">→</span> validar mappings <span style="color: #34d399;">→</span> web portal como sink adicional.</div>
+          <div class="text-xs text-slate-500 mt-3" style="font-style: italic;">Construir plataforma antes de validar el canal primario = saltear 3 pasos.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-card mt-6" style="padding: 1rem 1.5rem; text-align: center; border: 1px solid rgba(96,165,250,0.3);">
+      <div style="font-size: 1rem; font-weight: 800; color: #60a5fa;">4 UIs por vertical = 18-30 meses. WhatsApp funciona en 6 semanas.</div>
+      <div class="text-sm text-slate-400 mt-1">El canal no se elige, se descubre. Para PyMEs gastronómicas argentinas, el canal es WhatsApp.</div>
+    </div>
+
+    <div class="text-center mt-4">
+      <span class="text-xs text-blue-400 opacity-70 clickable-kpi" onclick="openModal('modalWhatsApp')">click para ver análisis completo →</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 5 · IA COMMODITY ================ -->
+<section class="slide" data-idx="4">
+  <div class="slide-num">05 / 15</div>
+  <div class="slide-label" style="color: #c084fc;">IA commodity vs. desarrollo propio</div>
+  <div class="flex flex-col justify-center flex-1">
+    <div class="slide-title" style="font-size: 2.75rem;">¿Por qué IA commodity y no <span style="background: linear-gradient(90deg, #c084fc, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent;">desarrollo propio</span>?</div>
+    <div class="text-lg text-slate-400 mt-2">Parsear facturas NO es core de CIAF. CIAF vende asesoría financiera. El parser es un servicio como la electricidad.</div>
+
+    <div class="grid grid-cols-3 gap-5 mt-8">
+      <div class="kpi-card" style="border: 1px solid rgba(192,132,252,0.3);">
+        <div class="text-lg font-black text-white">Costo de oportunidad</div>
+        <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;"><span style="color: #34d399; font-weight: 700;">USD 2,52/mes</span> hoy. USD 30/mes a 50k fact. Construir parser propio = <span style="color: #f87171; font-weight: 700;">500-1.500 hs senior</span> = USD 25k-150k.</div>
+        <div class="text-xs text-slate-500 mt-2" style="font-style: italic;">Payback del parser propio: 70-400 años.</div>
+      </div>
+      <div class="kpi-card" style="border: 1px solid rgba(192,132,252,0.3);">
+        <div class="text-lg font-black text-white">Auto-mejora continua</div>
+        <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">Gemini 2.0 → 3.0, Claude, GPT-5 mejoran <span style="color: #34d399; font-weight: 700;">sin que CIAF toque código</span>. Cada 6-12 meses, +2-5 puntos de accuracy gratis.</div>
+        <div class="text-xs text-slate-500 mt-2" style="font-style: italic;">Parser custom queda congelado en su accuracy para siempre.</div>
+      </div>
+      <div class="kpi-card" style="border: 1px solid rgba(192,132,252,0.3);">
+        <div class="text-lg font-black text-white">Long tail irresolvible</div>
+        <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">El 20-30% que ARCA no resuelve: QR borroso, foto diagonal, ticket térmico desvanecido. Resolver eso = replicar <span style="color: #f87171; font-weight: 700;">Amazon Textract</span>.</div>
+        <div class="text-xs text-slate-500 mt-2" style="font-style: italic;">500+ ingenieros × 5+ años. No es una pelea que tiene sentido dar.</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-5 mt-5">
+      <div class="kpi-card" style="border: 1px solid rgba(192,132,252,0.3);">
+        <div class="text-base font-black text-white">Bus factor</div>
+        <div class="text-sm text-slate-300 mt-1" style="line-height: 1.5;">Parser custom = <span style="color: #f87171; font-weight: 700;">bus factor 1</span>. Se va la persona, se va el parser. Gemini/Claude = <span style="color: #34d399; font-weight: 700;">bus factor ∞</span>. Argumento de gobernanza corporativa.</div>
+      </div>
+      <div class="kpi-card" style="border: 1px solid rgba(192,132,252,0.3);">
+        <div class="text-base font-black text-white">Diseño correcto: abstraer, no elegir</div>
+        <div class="text-sm text-slate-300 mt-1" style="line-height: 1.5;">Abstraer el parser detrás de una interfaz. Arrancar con commodity. Si aparece sub-problema específico, enchufar solución custom <span style="color: #34d399; font-weight: 700;">detrás de la misma interfaz</span>.</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <span class="text-xs opacity-70 clickable-kpi" style="color: #c084fc;" onclick="openModal('modalCommodity')">click para ver análisis build vs buy completo →</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================ SLIDE 6 · PROPUESTA ================ -->
+<section class="slide" data-idx="5">
+  <div class="slide-num">06 / 15</div>
   <div class="slide-label" style="color: #34d399;">La propuesta</div>
   <div class="flex flex-col justify-center flex-1">
     <div class="slide-title" style="font-size: 3rem;">La IA procesa. <span class="grad-emerald">El humano audita.</span></div>
@@ -304,8 +439,8 @@
 </section>
 
 <!-- ================ SLIDE 4 · BLOQUEANTES ================ -->
-<section class="slide" data-idx="3">
-  <div class="slide-num">04 / 11</div>
+<section class="slide" data-idx="6">
+  <div class="slide-num">07 / 15</div>
   <div class="slide-label" style="color: #f87171;">Antes de avanzar</div>
   <div class="flex flex-col justify-center flex-1">
     <div class="slide-title" style="font-size: 2.75rem;">3 condiciones macro que <span class="grad-amber">definen</span> la arquitectura.</div>
@@ -337,8 +472,8 @@
 </section>
 
 <!-- ================ SLIDE 5 · FLUJO ================ -->
-<section class="slide" data-idx="4">
-  <div class="slide-num">05 / 11</div>
+<section class="slide" data-idx="7">
+  <div class="slide-num">08 / 15</div>
   <div class="slide-label" style="color: #c084fc;">El flujo</div>
   <div class="flex flex-col justify-center flex-1">
     <div class="slide-title" style="font-size: 3rem;">De <span class="grad-blue">foto por WhatsApp</span> a <span class="grad-emerald">Contabilium</span>.</div>
@@ -368,8 +503,8 @@
 </section>
 
 <!-- ================ SLIDE 6 · IMPACTO ECONÓMICO ================ -->
-<section class="slide" data-idx="5">
-  <div class="slide-num">06 / 11</div>
+<section class="slide" data-idx="8">
+  <div class="slide-num">09 / 15</div>
   <div class="slide-label" style="color: #34d399;">Costo operativo</div>
   <div class="flex flex-col justify-center flex-1">
     <div class="slide-title" style="font-size: 2.75rem;"><span class="grad-emerald">USD 2,52</span>/mes. Eso cuesta automatizar <span class="grad-blue">4.200 facturas</span>.</div>
@@ -409,9 +544,88 @@
   </div>
 </section>
 
+<!-- ================ SLIDE 10 · MOAT REAL ================ -->
+<section class="slide" data-idx="9">
+  <div class="slide-num">10 / 15</div>
+  <div class="slide-label" style="color: #22d3ee;">Ventaja competitiva</div>
+  <div class="flex flex-col justify-center flex-1">
+    <div class="slide-title" style="font-size: 2.5rem;">Si se commoditiza en 12 meses, <span style="background: linear-gradient(90deg, #22d3ee, #34d399); -webkit-background-clip: text; background-clip: text; color: transparent;">¿dónde está el moat?</span></div>
+    <div class="text-lg text-slate-400 mt-2">La automatización no es el producto. Es la herramienta que desbloquea las ventajas reales de CIAF.</div>
+
+    <!-- Commodity vs No commodity -->
+    <div class="grid grid-cols-2 gap-5 mt-6">
+      <div class="kpi-card" style="border: 1px solid rgba(100,116,139,0.3);">
+        <div class="text-xs uppercase tracking-wider font-bold mb-3" style="color: #94a3b8;">Se commoditiza</div>
+        <div class="text-sm text-slate-500" style="line-height: 1.8; text-decoration: line-through;">OCR y extracción de campos</div>
+        <div class="text-sm text-slate-500" style="line-height: 1.8; text-decoration: line-through;">Consulta a ARCA</div>
+        <div class="text-sm text-slate-500" style="line-height: 1.8; text-decoration: line-through;">Clasificación contable básica</div>
+        <div class="text-sm text-slate-500" style="line-height: 1.8; text-decoration: line-through;">Bot de WhatsApp genérico</div>
+        <div class="text-xs text-slate-600 mt-2">Cualquiera con API keys lo hace en 3 meses.</div>
+      </div>
+      <div class="kpi-card" style="border: 1px solid rgba(34,211,238,0.3);">
+        <div class="text-xs uppercase tracking-wider font-bold mb-3" style="color: #22d3ee;">No se commoditiza</div>
+        <div class="text-sm text-slate-300" style="line-height: 1.8;">✦ Dato cruzado entre fuentes</div>
+        <div class="text-sm text-slate-300" style="line-height: 1.8;">✦ Conocimiento sectorial</div>
+        <div class="text-sm text-slate-300" style="line-height: 1.8;">✦ Análisis pre-digerido</div>
+        <div class="text-sm text-slate-300" style="line-height: 1.8;">✦ Relación humana con el cliente</div>
+        <div class="text-sm text-slate-300" style="line-height: 1.8;">✦ Compliance argentino profundo</div>
+      </div>
+    </div>
+
+    <!-- 5 moats: 3+2 -->
+    <div class="grid grid-cols-3 gap-4 mt-5">
+      <div class="clickable-kpi" onclick="openModal('modalMoat')">
+        <div class="kpi-card" style="border: 1px solid rgba(34,211,238,0.2); height: 100%;">
+          <div class="text-xs font-bold mb-1" style="color: #22d3ee;">MOAT 1</div>
+          <div class="text-sm font-bold text-white">Benchmarking sectorial</div>
+          <div class="text-xs text-slate-400 mt-1">"Tu food cost está 4pp arriba del cluster." Network effect real.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalMoat')">
+        <div class="kpi-card" style="border: 1px solid rgba(34,211,238,0.2); height: 100%;">
+          <div class="text-xs font-bold mb-1" style="color: #22d3ee;">MOAT 2</div>
+          <div class="text-sm font-bold text-white">Stack integrado completo</div>
+          <div class="text-xs text-slate-400 mt-1">POS + bancos + ARCA + Contabilium. Switching cost geométrico.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalMoat')">
+        <div class="kpi-card" style="border: 1px solid rgba(34,211,238,0.2); height: 100%;">
+          <div class="text-xs font-bold mb-1" style="color: #22d3ee;">MOAT 3</div>
+          <div class="text-sm font-bold text-white">Vertical expertise AR</div>
+          <div class="text-xs text-slate-400 mt-1">IIBB 24 jurisdicciones, UTHGRA, controladores. Competidor horizontal no llega.</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4 mt-4">
+      <div class="clickable-kpi" onclick="openModal('modalMoat')">
+        <div class="kpi-card" style="border: 1px solid rgba(34,211,238,0.2); height: 100%;">
+          <div class="text-xs font-bold mb-1" style="color: #22d3ee;">MOAT 4</div>
+          <div class="text-sm font-bold text-white">Outputs terminados, no dashboards</div>
+          <div class="text-xs text-slate-400 mt-1">PDF ejecutivo 1 página. IA + domain expertise + plantilla sectorial.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalMoat')">
+        <div class="kpi-card" style="border: 1px solid rgba(34,211,238,0.2); height: 100%;">
+          <div class="text-xs font-bold mb-1" style="color: #22d3ee;">MOAT 5</div>
+          <div class="text-sm font-bold text-white">Distribución vía contador</div>
+          <div class="text-xs text-slate-400 mt-1">29 relaciones activas. Canal que un SaaS puro no tiene.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-card mt-4" style="padding: 0.75rem 1.5rem; text-align: center; border: 1px solid rgba(34,211,238,0.3);">
+      <div class="text-sm text-slate-300"><span style="color: #22d3ee; font-weight: 800;">297 hs liberadas →</span> 60% en benchmarking + outputs ejecutivos (moats 1 y 4) · 40% en integraciones profundas (moat 2)</div>
+    </div>
+
+    <div class="text-center mt-3">
+      <span class="text-xs opacity-70 clickable-kpi" style="color: #22d3ee;" onclick="openModal('modalMoat')">click para ver detalle de los 5 moats →</span>
+    </div>
+  </div>
+</section>
+
 <!-- ================ SLIDE 7 · PROPUESTA DE VALOR ================ -->
-<section class="slide" data-idx="6">
-  <div class="slide-num">07 / 11</div>
+<section class="slide" data-idx="10">
+  <div class="slide-num">11 / 15</div>
   <div class="slide-label" style="color: #60a5fa;">Propuesta de valor</div>
   <div class="flex flex-col justify-center flex-1">
     <div class="slide-title" style="font-size: 2.75rem;">La consultora contable que trabaja a la <span class="grad-blue">velocidad de tu negocio</span>.</div>
@@ -486,8 +700,8 @@
 </section>
 
 <!-- ================ SLIDE 8 · TIEMPO AHORRADO ================ -->
-<section class="slide" data-idx="7">
-  <div class="slide-num">08 / 11</div>
+<section class="slide" data-idx="11">
+  <div class="slide-num">12 / 15</div>
   <div class="slide-label" style="color: #c084fc;">Tiempo liberado</div>
   <div class="flex flex-col justify-center flex-1">
     <div class="slide-title" style="font-size: 2.75rem;"><span class="grad-emerald">297 hs/mes</span> liberadas. <span class="grad-blue">1,7 FTE</span>.</div>
@@ -568,156 +782,161 @@
   </div>
 </section>
 
+<!-- ================ SLIDE 13 · NO CONSTRUIR STOCK / ERP / SOFTWARE A MEDIDA ================ -->
+<section class="slide" data-idx="12">
+  <div class="slide-num">13 / 15</div>
+  <div class="slide-label" style="color: #fb7185;">Decisión estratégica</div>
+  <div class="flex flex-col justify-center flex-1">
+    <div class="slide-title" style="font-size: 2.5rem;">¿Por qué <span style="background: linear-gradient(90deg, #fb7185, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent;">NO</span> construir stock, ERPs ni software a medida?</div>
+    <div class="text-lg text-slate-400 mt-2">Integrar con lo existente > reemplazarlo. El valor está en cruzar datos, no en tener la herramienta.</div>
+
+    <div class="grid grid-cols-2 gap-5 mt-8">
+      <div class="clickable-kpi" onclick="openModal('modalNoERP')">
+        <div class="kpi-card" style="border: 1px solid rgba(251,113,133,0.3); height: 100%;">
+          <div class="text-lg font-black text-white">Asimetría de recursos</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">Contabilium, Odoo, Xubio tienen <strong class="text-white">10-100x más equipo</strong> y 15 años de ventaja. Competir = guerra de desgaste que el incumbente siempre gana.</div>
+          <div class="text-xs mt-3" style="color: #34d399; font-style: italic;">Integrarse = convertirlos en aliados, no enemigos.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalNoERP')">
+        <div class="kpi-card" style="border: 1px solid rgba(251,113,133,0.3); height: 100%;">
+          <div class="text-lg font-black text-white">Ratio 40:1 en tiempo</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">Un módulo de stock serio: <strong class="text-white">18-36 meses</strong>. Una integración con Toteat/Fudo: <strong class="text-white">2-4 semanas</strong>. La diferencia no se recupera nunca.</div>
+          <div class="text-xs mt-3" style="color: #fb7185; font-style: italic;">Cada mes de ERP propio = un mes sin producto defendible.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalNoERP')">
+        <div class="kpi-card" style="border: 1px solid rgba(251,113,133,0.3); height: 100%;">
+          <div class="text-lg font-black text-white">Datos > herramientas</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">Construir herramienta = deuda técnica. Integrarse = acceso a <strong class="text-white">datos que no generás vos</strong>. El moat son los datos cruzados, no la herramienta.</div>
+          <div class="text-xs mt-3" style="color: #22d3ee; font-style: italic;">Apalancamiento: muchas fuentes, una capa de análisis.</div>
+        </div>
+      </div>
+      <div class="clickable-kpi" onclick="openModal('modalNoERP')">
+        <div class="kpi-card" style="border: 1px solid rgba(251,113,133,0.3); height: 100%;">
+          <div class="text-lg font-black text-white">Tesis de unbundling</div>
+          <div class="text-sm text-slate-300 mt-2" style="line-height: 1.6;">MercadoPago, Ualá, Tiendanube: <strong class="text-white">se integraron con incumbentes</strong>, no los reemplazaron. El patrón es consistente en todo LATAM.</div>
+          <div class="text-xs mt-3" style="color: #60a5fa; font-style: italic;">Productos específicos que se integran, no ERPs que compiten.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-card mt-5" style="padding: 0.75rem 1.5rem; text-align: center; border: 1px solid rgba(251,113,133,0.3);">
+      <div class="text-sm text-slate-300"><span style="color: #fb7185; font-weight: 800;">Contra-argumento típico:</span> "Cobrar la renta del ERP propio" → Perdés el partner (Toteat deja de integrarse), perdés al cliente (no quiere migrar), y Contabilium lanza lo mismo antes. <strong class="text-white">La renta nunca se captura.</strong></div>
+    </div>
+
+    <div class="text-center mt-3">
+      <span class="text-xs opacity-70 clickable-kpi" style="color: #fb7185;" onclick="openModal('modalNoERP')">click para ver los 12 argumentos completos →</span>
+    </div>
+  </div>
+</section>
+
 <!-- ================ SLIDE 9 · INTEGRACIONES POR SEGMENTO ================ -->
-<section class="slide" data-idx="8">
-  <div class="slide-num">09 / 11</div>
-  <div class="slide-label" style="color: #60a5fa;">Próximas integraciones</div>
+<section class="slide" data-idx="13">
+  <div class="slide-num">14 / 15</div>
+  <div class="slide-label" style="color: #60a5fa;">Integraciones por segmento</div>
   <div class="flex flex-col justify-center flex-1">
-    <div class="slide-title" style="font-size: 2.75rem;">Cada segmento tiene su stack. <span class="grad-blue">Nos integramos con todos.</span></div>
-    <div class="text-lg text-slate-400 mt-2">4 segmentos de clientes, cada uno con herramientas específicas que ya conectamos o vamos a conectar.</div>
+    <div class="slide-title" style="font-size: 2.5rem;">Cada segmento tiene su stack. <span class="grad-blue">CIAF los cruza todos.</span></div>
+    <div class="text-lg text-slate-400 mt-2">No competimos con las herramientas. Las conectamos y extraemos inteligencia que ninguna tiene sola.</div>
 
-    <div class="grid grid-cols-4 gap-4 mt-10">
-      <div class="kpi-card text-center" style="border: 1px solid rgba(251,191,36,0.3);">
-        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🍽️</div>
-        <div class="text-lg font-black text-white">Gastronómico</div>
-        <div class="text-xs text-slate-400 mt-2" style="line-height: 1.6;">Maxirest · Fudo · Toteat · Bistrosoft · Gestión Cervecera</div>
-        <div class="text-xs mt-3 font-bold" style="color: #fbbf24;">10 clientes</div>
+    <div class="grid grid-cols-4 gap-4 mt-8">
+      <div class="kpi-card" style="border: 1px solid rgba(251,191,36,0.3);">
+        <div class="flex items-center gap-2 mb-2">
+          <span style="font-size: 1.5rem;">🍽️</span>
+          <div>
+            <div class="text-sm font-black text-white">Gastronómico</div>
+            <div class="text-xs font-bold" style="color: #fbbf24;">10 clientes</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 mb-2" style="line-height: 1.4;">Maxirest · Fudo · Toteat · Gestión Cervecera</div>
+        <div class="text-xs text-slate-300" style="line-height: 1.5; border-top: 1px solid rgba(251,191,36,0.15); padding-top: 0.5rem;">
+          <strong style="color: #fbbf24;">CIAF aporta:</strong> Food cost vs cluster, margen EBITDA, control de merma, estacionalidad
+        </div>
+        <div class="text-xs mt-2 font-bold" style="color: #fbbf24;">5 capas conectadas</div>
       </div>
-      <div class="kpi-card text-center" style="border: 1px solid rgba(96,165,250,0.3);">
-        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏪</div>
-        <div class="text-lg font-black text-white">Servicios y Comercio</div>
-        <div class="text-xs text-slate-400 mt-2" style="line-height: 1.6;">Odoo · Contabilium · Dragonfish</div>
-        <div class="text-xs mt-3 font-bold" style="color: #60a5fa;">7 clientes</div>
+      <div class="kpi-card" style="border: 1px solid rgba(96,165,250,0.3);">
+        <div class="flex items-center gap-2 mb-2">
+          <span style="font-size: 1.5rem;">🏪</span>
+          <div>
+            <div class="text-sm font-black text-white">Servicios y Comercio</div>
+            <div class="text-xs font-bold" style="color: #60a5fa;">7 clientes</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 mb-2" style="line-height: 1.4;">Odoo · Contabilium · Dragonfish</div>
+        <div class="text-xs text-slate-300" style="line-height: 1.5; border-top: 1px solid rgba(96,165,250,0.15); padding-top: 0.5rem;">
+          <strong style="color: #60a5fa;">CIAF aporta:</strong> Conciliación automática, alertas de vencimiento, flujo de caja unificado
+        </div>
+        <div class="text-xs mt-2 font-bold" style="color: #60a5fa;">3 capas conectadas</div>
       </div>
-      <div class="kpi-card text-center" style="border: 1px solid rgba(192,132,252,0.3);">
-        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏭</div>
-        <div class="text-lg font-black text-white">Industrial y Logística</div>
-        <div class="text-xs text-slate-400 mt-2" style="line-height: 1.6;">Contabilium · Odoo · Control de activos</div>
-        <div class="text-xs mt-3 font-bold" style="color: #c084fc;">5 clientes</div>
+      <div class="kpi-card" style="border: 1px solid rgba(192,132,252,0.3);">
+        <div class="flex items-center gap-2 mb-2">
+          <span style="font-size: 1.5rem;">🏭</span>
+          <div>
+            <div class="text-sm font-black text-white">Industrial y Logística</div>
+            <div class="text-xs font-bold" style="color: #c084fc;">5 clientes</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 mb-2" style="line-height: 1.4;">Contabilium · Odoo · Control de activos</div>
+        <div class="text-xs text-slate-300" style="line-height: 1.5; border-top: 1px solid rgba(192,132,252,0.15); padding-top: 0.5rem;">
+          <strong style="color: #c084fc;">CIAF aporta:</strong> Costos por proyecto, certificaciones, amortización de activos
+        </div>
+        <div class="text-xs mt-2 font-bold" style="color: #c084fc;">3 capas conectadas</div>
       </div>
-      <div class="kpi-card text-center" style="border: 1px solid rgba(52,211,153,0.3);">
-        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏔️</div>
-        <div class="text-lg font-black text-white">Turismo y Aventura</div>
-        <div class="text-xs text-slate-400 mt-2" style="line-height: 1.6;">GPS · Logística aventura</div>
-        <div class="text-xs mt-3 font-bold" style="color: #34d399;">3 clientes</div>
+      <div class="kpi-card" style="border: 1px solid rgba(52,211,153,0.3);">
+        <div class="flex items-center gap-2 mb-2">
+          <span style="font-size: 1.5rem;">🏔️</span>
+          <div>
+            <div class="text-sm font-black text-white">Turismo y Aventura</div>
+            <div class="text-xs font-bold" style="color: #34d399;">3 clientes</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 mb-2" style="line-height: 1.4;">GPS · Logística aventura</div>
+        <div class="text-xs text-slate-300" style="line-height: 1.5; border-top: 1px solid rgba(52,211,153,0.15); padding-top: 0.5rem;">
+          <strong style="color: #34d399;">CIAF aporta:</strong> Estacionalidad, costo por excursión, ocupación vs breakeven
+        </div>
+        <div class="text-xs mt-2 font-bold" style="color: #34d399;">2 capas conectadas</div>
       </div>
     </div>
 
-    <div class="kpi-card mt-6" style="padding: 1rem 1.5rem;">
-      <div class="text-sm text-slate-300 text-center">CIAF no solo lleva los papeles — es el <span style="color: #60a5fa; font-weight: 700;">Arquitecto de Datos Financieros</span>. Power BI + Looker Studio como diferencial transversal.</div>
+    <div class="kpi-card mt-5" style="padding: 0.75rem 1.5rem; border: 1px solid rgba(96,165,250,0.3);">
+      <div class="text-sm text-slate-300 text-center"><span style="color: #60a5fa; font-weight: 800;">25 clientes × 3-5 integraciones cada uno</span> = cambiar de proveedor cuesta un trimestre. <strong class="text-white">Ese es el moat.</strong></div>
     </div>
 
-    <div class="text-center mt-4">
-      <span class="text-xs text-blue-400 opacity-70 clickable-kpi" onclick="openModal('modalIntegraciones')">click para ver detalle por segmento →</span>
+    <div class="text-center mt-3">
+      <span class="text-xs text-blue-400 opacity-70 clickable-kpi" onclick="openModal('modalIntegraciones')">click para ver nombres de clientes y estrategia de crecimiento →</span>
     </div>
   </div>
 </section>
 
-<!-- ================ SLIDE 10 · PLAN EN FASES ================ -->
-<section class="slide" data-idx="9">
-  <div class="slide-num">10 / 11</div>
-  <div class="slide-label" style="color: #c084fc;">Plan de ejecución</div>
+<!-- ================ SLIDE 10 · CIERRE ================ -->
+<section class="slide" data-idx="14">
+  <div class="slide-num">15 / 15</div>
+  <div class="slide-label" style="color: #fbbf24;">Cierre</div>
   <div class="flex flex-col justify-center flex-1">
-    <div class="slide-title" style="font-size: 2.75rem;">De <span class="grad-blue">piloto Parador</span> a <span class="grad-emerald">4 segmentos</span> en 32 semanas.</div>
-    <div class="text-lg text-slate-400 mt-2">Cada fase suma un segmento de clientes. Las horas liberadas se acumulan.</div>
+    <div class="slide-title" style="font-size: 2.75rem;">La mejor alternativa interna. <span class="grad-emerald">Y el camino a producto.</span></div>
+    <div class="text-lg text-slate-400 mt-2">El único flujo que combina costo negligible, control total y construcción de PI propia.</div>
 
-    <div class="grid grid-cols-4 gap-4 mt-10">
-      <div class="kpi-card" style="border: 2px solid rgba(96,165,250,0.5); box-shadow: 0 0 15px rgba(96,165,250,0.1);">
-        <div class="chip bg-blue-500/20 text-blue-300 mb-2">F0 · sem 1-6</div>
-        <div class="text-lg font-black text-white">🍽️ Piloto Parador</div>
-        <div class="text-xs text-slate-400 mt-2">200 fact/mes</div>
-        <div class="text-xs text-emerald-400 mt-1">14 hs/mes liberadas</div>
-        <div class="text-xs text-blue-400 mt-2 font-bold">GASTRONÓMICO</div>
-      </div>
-      <div class="kpi-card">
-        <div class="chip bg-emerald-500/20 text-emerald-300 mb-2">F1 · sem 7-14</div>
-        <div class="text-lg font-black text-white">🍽️ Gastro completo</div>
-        <div class="text-xs text-slate-400 mt-2">+2.550 fact/mes (10 clientes)</div>
-        <div class="text-xs text-emerald-400 mt-1">195 hs/mes liberadas</div>
-        <div class="text-xs text-emerald-400 mt-2 font-bold">MAXIREST · FUDO · TOTEAT</div>
-      </div>
-      <div class="kpi-card">
-        <div class="chip bg-amber-500/20 text-amber-300 mb-2">F2 · sem 15-22</div>
-        <div class="text-lg font-black text-white">🏪🏭 Comercio + Industrial</div>
-        <div class="text-xs text-slate-400 mt-2">+1.250 fact/mes (12 clientes)</div>
-        <div class="text-xs text-emerald-400 mt-1">+88 hs/mes liberadas</div>
-        <div class="text-xs text-amber-400 mt-2 font-bold">ODOO · CONTABILIUM</div>
-      </div>
-      <div class="kpi-card">
-        <div class="chip bg-purple-500/20 text-purple-300 mb-2">F3 · sem 23-32</div>
-        <div class="text-lg font-black text-white">🏔️ Turismo + Expansión</div>
-        <div class="text-xs text-slate-400 mt-2">+200 fact/mes (3 clientes)</div>
-        <div class="text-xs text-emerald-400 mt-1">+14 hs/mes liberadas</div>
-        <div class="text-xs text-purple-400 mt-2 font-bold">MINERÍA · E-COMMERCE · HR</div>
-      </div>
-    </div>
-
-    <!-- Acumulado -->
-    <div class="kpi-card mt-6" style="padding: 1rem 1.5rem;">
-      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; text-align: center;">
-        <div>
-          <div class="text-xs text-slate-500 uppercase font-bold">Fin F0</div>
-          <div style="color: #60a5fa; font-weight: 800;">200 fact</div>
-          <div class="text-xs text-emerald-400">14 hs lib.</div>
+    <div class="grid grid-cols-2 gap-6 mt-10">
+      <div class="kpi-card" style="border: 2px solid rgba(52,211,153,0.4); box-shadow: 0 0 15px rgba(52,211,153,0.08);">
+        <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-3">¿Por qué este flujo?</div>
+        <div class="text-sm text-slate-300 leading-relaxed space-y-2">
+          <div style="display: flex; gap: 0.5rem; align-items: baseline;"><span style="color: #34d399; font-weight: 800;">1.</span> <span><strong style="color: white;">Costo negligible</strong> — USD 2,52/mes. Sin licencias, sin infraestructura nueva.</span></div>
+          <div style="display: flex; gap: 0.5rem; align-items: baseline;"><span style="color: #34d399; font-weight: 800;">2.</span> <span><strong style="color: white;">Control total</strong> — Stack propio, sin dependencia de terceros. Se ajusta a lo que CIAF necesita.</span></div>
+          <div style="display: flex; gap: 0.5rem; align-items: baseline;"><span style="color: #34d399; font-weight: 800;">3.</span> <span><strong style="color: white;">PI propia</strong> — Cada factura procesada entrena el sistema. 25 clientes × 4 segmentos = dataset que nadie más tiene.</span></div>
         </div>
-        <div>
-          <div class="text-xs text-slate-500 uppercase font-bold">Fin F1</div>
-          <div style="color: #34d399; font-weight: 800;">2.750 fact</div>
-          <div class="text-xs text-emerald-400">195 hs lib.</div>
-        </div>
-        <div>
-          <div class="text-xs text-slate-500 uppercase font-bold">Fin F2</div>
-          <div style="color: #fbbf24; font-weight: 800;">4.000 fact</div>
-          <div class="text-xs text-emerald-400">283 hs lib.</div>
-        </div>
-        <div>
-          <div class="text-xs text-slate-500 uppercase font-bold">Fin F3</div>
-          <div style="color: #c084fc; font-weight: 800;">4.200 fact</div>
-          <div class="text-xs text-emerald-400">297 hs lib.</div>
+      </div>
+      <div class="kpi-card" style="border: 2px solid rgba(96,165,250,0.4); box-shadow: 0 0 15px rgba(96,165,250,0.08);">
+        <div class="text-xs font-bold text-blue-300 uppercase tracking-wider mb-3">Si se vuelve producto</div>
+        <div class="text-sm text-slate-300 leading-relaxed space-y-2">
+          <div style="display: flex; gap: 0.5rem; align-items: baseline;"><span style="color: #60a5fa; font-weight: 800;">→</span> <span>Sumarlo a <strong style="color: white;">LaravelCiaf</strong> como plataforma integradora especializada en el vertical gastronómico argentino.</span></div>
+          <div style="display: flex; gap: 0.5rem; align-items: baseline;"><span style="color: #60a5fa; font-weight: 800;">→</span> <span>No construir un ERP más en un mercado ya resuelto por terceros más grandes.</span></div>
+          <div style="display: flex; gap: 0.5rem; align-items: baseline;"><span style="color: #60a5fa; font-weight: 800;">→</span> <span>La vía comercial correcta: <strong style="color: white;">capa de inteligencia sobre herramientas existentes</strong>, no reemplazarlas.</span></div>
         </div>
       </div>
     </div>
 
-    <div class="kpi-card mt-3" style="padding: 0.75rem 1.5rem; border-left: 3px solid #60a5fa;">
-      <div class="text-sm text-slate-300"><span style="color: #60a5fa; font-weight: 700;">Gate Fase 0:</span> 80% auto · &lt;5% error crítico · NPS encargado parador ≥8 · Si no pasa → iteramos antes de escalar.</div>
-    </div>
-
-    <div class="text-center mt-4">
-      <span class="text-xs text-purple-400 opacity-70 clickable-kpi" onclick="openModal('modalFases')">click para ver detalle de fases →</span>
-    </div>
-  </div>
-</section>
-
-<!-- ================ SLIDE 11 · DECISIÓN ================ -->
-<section class="slide" data-idx="10">
-  <div class="slide-num">11 / 11</div>
-  <div class="slide-label" style="color: #fbbf24;">Decisión del directorio</div>
-  <div class="flex flex-col justify-center flex-1">
-    <div class="slide-title" style="font-size: 4rem;">¿Aprobamos<br><span class="grad-blue">Fase 0</span>?</div>
-
-    <div class="grid grid-cols-3 gap-5 mt-12">
-      <div class="kpi-card" style="border: 2px solid rgba(52,211,153,0.5); box-shadow: 0 0 20px rgba(52,211,153,0.1);">
-        <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Opción A · Recomendada</div>
-        <div class="text-2xl font-black text-white mt-3">Aprobar Fase 0</div>
-        <div class="text-slate-400 text-sm mt-2">Piloto Parador · 6 semanas · 200 fact/mes</div>
-        <div class="text-xs text-emerald-400 mt-2">14 hs/mes liberadas · Gate: 80% auto → escalar a F1 Gastro</div>
-      </div>
-      <div class="kpi-card">
-        <div class="text-xs font-bold text-blue-300 uppercase tracking-wider">Opción B</div>
-        <div class="text-2xl font-black text-white mt-3">F0 + F1 en paquete</div>
-        <div class="text-slate-400 text-sm mt-2">Gastro completo (10 clientes) · 14 semanas · 2.750 fact/mes</div>
-        <div class="text-xs text-blue-400 mt-2">195 hs/mes liberadas · Integra Maxirest, Fudo, Toteat</div>
-      </div>
-      <div class="kpi-card opacity-60">
-        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Opción C</div>
-        <div class="text-2xl font-black text-white mt-3">Diferir</div>
-        <div class="text-slate-400 text-sm mt-2">350 hs/mes siguen siendo manuales</div>
-        <div class="text-xs text-red-400 mt-2">2 personas full-time en tareas que la IA resuelve</div>
-      </div>
-    </div>
-
-    <div class="mt-12 text-slate-500 text-center text-sm">
-      Anexos: diagrama de flujo Excalidraw · ecosistema de integraciones · escenarios de crecimiento
+    <div class="kpi-card mt-6" style="padding: 1rem 1.5rem; border-left: 4px solid #fbbf24; background: rgba(251,191,36,0.05);">
+      <div class="text-base text-white font-bold">Costo negligible + control total + PI propia. <span style="color: #fbbf24;">Ninguna otra alternativa combina las tres.</span></div>
     </div>
   </div>
 </section>
@@ -727,7 +946,7 @@
   <button class="nav-btn" onclick="prev()">◀</button>
   <div class="dots" id="dots"></div>
   <button class="nav-btn" onclick="next()">▶</button>
-  <span class="nav-counter"><span id="current">1</span> / 11</span>
+  <span class="nav-counter"><span id="current">1</span> / 15</span>
 </div>
 
 <!-- MODAL: Desglose facturas/mes -->
@@ -1097,60 +1316,444 @@
   </div>
 </div>
 
-<!-- MODAL: Detalle fases -->
-<div class="modal-overlay" id="modalFases" onclick="closeModal('modalFases')">
+<!-- MODAL: 3 decisiones de arquitectura -->
+<div class="modal-overlay" id="modalArquitectura" onclick="closeModal('modalArquitectura')">
+  <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 950px;">
+    <button class="modal-close" onclick="closeModal('modalArquitectura')">&times;</button>
+    <div style="font-size: 1.5rem; font-weight: 800; color: white;">¿Por qué el flujo propuesto es la mejor alternativa?</div>
+    <div style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.25rem;">El diseño se eligió por arquitectura, no por costo. USD 2,52/mes es consecuencia.</div>
+
+    <!-- Decisión 1 -->
+    <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(251,191,36,0.05); border: 1px solid rgba(251,191,36,0.3); border-radius: 0.75rem; margin-bottom: 0.75rem;">
+      <div style="color: #fbbf24; font-weight: 800; font-size: 0.9rem;">DECISIÓN 1 — Bot first</div>
+      <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
+        La volumetría de CIAF no tiene cuello de botella en la carga contable en Contabilium. Tiene un cuello en <strong>recibir, identificar y clasificar</strong> la factura antes de llegar a la carga. El flujo propuesto ataca exactamente ese tramo, que es el que hoy consume los 4,2 minutos promedio por factura.<br><br>
+        Cualquier solución que no resuelva la recepción no resuelve nada — solo automatiza la parte fácil. <span style="color: #fbbf24; font-weight: 600;">Por eso el punto central del diseño es el Bot, no la IA.</span>
+      </div>
+    </div>
+
+    <!-- Decisión 2 -->
+    <div style="padding: 1rem; background: rgba(251,191,36,0.05); border: 1px solid rgba(251,191,36,0.3); border-radius: 0.75rem; margin-bottom: 0.75rem;">
+      <div style="color: #fbbf24; font-weight: 800; font-size: 0.9rem;">DECISIÓN 2 — Orquestación sobre fuentes autoritativas</div>
+      <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
+        <strong>ARCA</strong> ya tiene la verdad fiscal. <strong>Contabilium</strong> tiene el plan contable. <strong>Toteat</strong> tiene el stock. El valor marginal que agrega CIAF es <strong>orquestar esas tres fuentes</strong> en el momento correcto, con el contexto del cliente correcto, con la clasificación correcta.<br><br>
+        Esa orquestación es lo que ningún producto vertical resuelve — porque <span style="color: #fbbf24; font-weight: 600;">ninguno conoce al mismo tiempo al cliente, al proveedor y al contador</span>. Es literalmente el único lugar donde CIAF puede construir una capacidad que no exista ya en el mercado.
+      </div>
+    </div>
+
+    <!-- Decisión 3 -->
+    <div style="padding: 1rem; background: rgba(251,191,36,0.05); border: 1px solid rgba(251,191,36,0.3); border-radius: 0.75rem; margin-bottom: 0.75rem;">
+      <div style="color: #fbbf24; font-weight: 800; font-size: 0.9rem;">DECISIÓN 3 — El feedback loop es el activo, no el pipeline</div>
+      <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
+        La tabla <code style="background: rgba(148,163,184,0.15); padding: 0.1rem 0.4rem; border-radius: 0.25rem;">invoice_account_mappings</code> que se alimenta de cada corrección humana es lo único del diseño que gana valor con el tiempo. El pipeline técnico es reemplazable — si mañana sale una librería mejor, la cambiás en un sprint.<br><br>
+        Pero los <strong>50.000+ pares</strong> (cliente, proveedor, cuenta contable) que se acumulan en 18 meses son imposibles de transferir, imposibles de replicar y se vuelven más precisos mientras más se usan. <span style="color: #fbbf24; font-weight: 600;">Cualquier alternativa que no capture ese dato — por diseño, no por implementación — empieza sin moat.</span>
+      </div>
+    </div>
+
+    <!-- Criterios de ingeniería -->
+    <div style="font-size: 1.1rem; font-weight: 700; color: #60a5fa; margin-top: 1.5rem; margin-bottom: 0.75rem;">3 criterios de ingeniería pragmática</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;">
+      <div style="background: rgba(96,165,250,0.05); border: 1px solid rgba(96,165,250,0.2); border-radius: 0.5rem; padding: 0.75rem;">
+        <div style="font-weight: 700; color: #60a5fa; font-size: 0.85rem; margin-bottom: 0.3rem;">Simplicidad conservada</div>
+        <div style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.5;">Un Bot, una API contra ARCA, un LLM opcional, una tabla de mapeos, tres sinks. Cada pieza tiene una responsabilidad única y se puede reemplazar sin tocar las demás. Arquitectura mínima defendible — la que tiene menor costo de mantenimiento a lo largo de los años.</div>
+      </div>
+      <div style="background: rgba(96,165,250,0.05); border: 1px solid rgba(96,165,250,0.2); border-radius: 0.5rem; padding: 0.75rem;">
+        <div style="font-weight: 700; color: #60a5fa; font-size: 0.85rem; margin-bottom: 0.3rem;">Reversibilidad</div>
+        <div style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.5;">Si Gemini sube 10x, se cambia por Claude en una tarde. Si Contabilium lanza API oficial, se reemplaza la ingesta en un sprint. Si WhatsApp cambia de política, se agrega el portal web como sink adicional. Una plataforma web desde cero compromete la dirección por 12-24 meses — decisión irreversible disfrazada de decisión técnica.</div>
+      </div>
+      <div style="background: rgba(96,165,250,0.05); border: 1px solid rgba(96,165,250,0.2); border-radius: 0.5rem; padding: 0.75rem;">
+        <div style="font-weight: 700; color: #60a5fa; font-size: 0.85rem; margin-bottom: 0.3rem;">Aprendizaje barato</div>
+        <div style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.5;">El costo de probar que el flujo funciona en el Parador son 6 semanas. Si falla, aprendiste algo por 6 semanas. Si funciona, escala. Cualquier alternativa mayor pide 6-18 meses de compromiso antes de saber si el supuesto de base es correcto. El ratio aprendizaje/inversión es 10-20x peor.</div>
+      </div>
+    </div>
+
+    <!-- ¿Por qué esta y no las otras 10? -->
+    <div style="font-size: 1.1rem; font-weight: 700; color: #fbbf24; margin-top: 1.5rem; margin-bottom: 0.5rem;">¿Por qué esta y no las otras 10 que un senior podría construir?</div>
+    <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-bottom: 0.75rem;">
+      Un senior podría haber diseñado: (a) plataforma web multi-tenant, (b) parser custom sin IA, (c) pipeline event-driven con Kafka, (d) integración directa vía RPA a Contabilium, (e) bot multi-canal unificado. Cada una es técnicamente viable.
+    </div>
+    <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6;">
+      El diseño elegido es el correcto porque aplica los <strong>tres criterios anteriores</strong>: resuelve el problema con la menor cantidad de partes móviles, cada decisión se puede revertir sin tirar todo abajo, y el costo de validar son 6 semanas. No es "la opción que podías construir"; es <span style="color: #fbbf24; font-weight: 600;">"la opción que respeta los principios correctos de ingeniería para este problema, en esta empresa, en este momento"</span>.
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ¿Por qué WhatsApp y no plataforma web? -->
+<div class="modal-overlay" id="modalWhatsApp" onclick="closeModal('modalWhatsApp')">
+  <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 950px;">
+    <button class="modal-close" onclick="closeModal('modalWhatsApp')">&times;</button>
+    <div style="font-size: 1.5rem; font-weight: 800; color: white;">¿Por qué WhatsApp y no una plataforma web?</div>
+    <div style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.25rem;">Contra-propuesta: "¿Por qué no darle un usuario a cada proveedor o a cada cliente en una plataforma web?"</div>
+
+    <!-- Variante 1 -->
+    <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(248,113,113,0.05); border: 1px solid rgba(248,113,113,0.3); border-radius: 0.75rem; margin-bottom: 0.75rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="color: #f87171; font-weight: 800; font-size: 0.9rem;">VARIANTE 1 — Un usuario por proveedor</div>
+        <span style="background: rgba(248,113,113,0.2); color: #f87171; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700;">DESCARTADA</span>
+      </div>
+      <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
+        El proveedor de Parador factura a <strong>200+ clientes distintos</strong>. Ninguno le paga por usar tu plataforma. Tu plataforma sería la vigésima que le pedirían, y la vigésima que no va a usar.<br><br>
+        El problema ya está resuelto por ARCA. Cuando el proveedor emite la factura electrónica, el dato queda en ARCA contra su CUIT — con CAE, detalle, percepciones. <span style="color: #f87171; font-weight: 600;">Pedirle al proveedor que suba a un portal es duplicar trabajo que ARCA ya hace y forzar una coordinación imposible.</span>
+      </div>
+    </div>
+
+    <!-- Variante 2 -->
+    <div style="padding: 1rem; background: rgba(248,113,113,0.05); border: 1px solid rgba(248,113,113,0.3); border-radius: 0.75rem; margin-bottom: 0.75rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="color: #f87171; font-weight: 800; font-size: 0.9rem;">VARIANTE 2 — Portal web para los 29 clientes de CIAF</div>
+        <span style="background: rgba(248,113,113,0.2); color: #f87171; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700;">DESCARTADA</span>
+      </div>
+      <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
+        <strong>Diagnóstico del canal:</strong> El encargado de Circo Bar & Grill no está sentado detrás de una PC. Está en la cocina, con manos grasas, recibiendo al proveedor de carne a las 11 de la mañana. El único dispositivo que tiene es el celular. El único canal que ya sabe usar es WhatsApp. El software que exige sentarse frente a una PC compite contra la física del momento. Y siempre pierde.<br><br>
+        <strong>Costo de adquisición invertido:</strong> Si cada cliente necesita 10-20 horas de onboarding, con 29 clientes estás gastando <span style="color: #f87171; font-weight: 700;">300-580 horas solo para que empiecen a usar la herramienta</span>. Estás consumiendo en adopción las horas que prometiste liberar. La paradoja es literal.<br><br>
+        <strong>UX fragmentada:</strong> Gastronomía necesita una UI (foto rápida, categoría insumo). Combustibles necesita otra (litros, comisiones YPF). Retail otra (cuenta corriente, plazos). Turismo otra (estacionalidad). <span style="color: #f87171; font-weight: 700;">4 productos distintos = 18-30 meses</span> antes de tener paridad con lo que WhatsApp te da en 6 semanas.<br><br>
+        <strong>Transferencia de trabajo:</strong> Si el cliente carga la factura en un portal y la clasifica él mismo, le estás devolviendo el trabajo que te pagó para que no hiciera. En cambio, si saca foto y listo, la opacidad del trabajo es parte del valor de CIAF. <span style="color: #fbbf24; font-weight: 600;">El cliente siente que lo mágico lo hacés vos, no él.</span>
+      </div>
+    </div>
+
+    <!-- Variante 3 -->
+    <div style="padding: 1rem; background: rgba(52,211,153,0.05); border: 1px solid rgba(52,211,153,0.3); border-radius: 0.75rem; margin-bottom: 0.75rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="color: #34d399; font-weight: 800; font-size: 0.9rem;">VARIANTE 3 — "Plataforma pulida algún día cuando el mercado madure"</div>
+        <span style="background: rgba(52,211,153,0.2); color: #34d399; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700;">SÍ, PERO DESPUÉS</span>
+      </div>
+      <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
+        Sí, eventualmente. Pero no ahora y no como primer movimiento. La secuencia correcta es:
+      </div>
+      <div style="margin-top: 0.75rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <span style="background: rgba(96,165,250,0.15); color: #60a5fa; padding: 0.3rem 0.75rem; border-radius: 0.35rem; font-weight: 700; font-size: 0.8rem;">1. Validar canal</span>
+        <span style="color: #64748b;">→</span>
+        <span style="background: rgba(192,132,252,0.15); color: #c084fc; padding: 0.3rem 0.75rem; border-radius: 0.35rem; font-weight: 700; font-size: 0.8rem;">2. Feedback loop</span>
+        <span style="color: #64748b;">→</span>
+        <span style="background: rgba(251,191,36,0.15); color: #fbbf24; padding: 0.3rem 0.75rem; border-radius: 0.35rem; font-weight: 700; font-size: 0.8rem;">3. Validar mappings</span>
+        <span style="color: #64748b;">→</span>
+        <span style="background: rgba(52,211,153,0.15); color: #34d399; padding: 0.3rem 0.75rem; border-radius: 0.35rem; font-weight: 700; font-size: 0.8rem;">4. Web portal como sink</span>
+      </div>
+      <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.75rem; line-height: 1.7;">
+        El portal web no va a reemplazar al WhatsApp; va a coexistir como interfaz para clientes más sofisticados. Construirlo antes de validar el canal primario es saltarse tres pasos en la escalera del producto.<br><br>
+        <span style="color: #34d399; font-weight: 600;">La pulcritud de la UX viene después de la validación del problema, no antes.</span> Slack empezó como bot interno de juego. Notion empezó como wrapper de HTML. Figma corrió 4 años en beta. Pretender que CIAF salte esa secuencia es pagar 12-24 meses de costo de producto antes de saber si la hipótesis base es correcta.
+      </div>
+    </div>
+
+    <!-- Argumento definitivo -->
+    <div style="margin-top: 1rem; padding: 1rem; background: rgba(96,165,250,0.05); border: 2px solid rgba(96,165,250,0.4); border-radius: 0.75rem;">
+      <div style="font-weight: 700; color: #60a5fa; font-size: 0.9rem; margin-bottom: 0.5rem;">El canal no se elige, se descubre</div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6;">
+        Los productos que ganaron distribución en PyMEs LATAM no eligieron "el mejor canal posible"; eligieron el canal donde el usuario ya estaba. MercadoPago entró por el QR, no por la app. Ualá creció por WhatsApp. Rappi ganó donde ya iba el repartidor. <strong>Para PyMEs gastronómicas argentinas con encargados de 45-65 años, el canal es WhatsApp. Por diez años más, probablemente.</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: IA commodity vs. desarrollo propio -->
+<div class="modal-overlay" id="modalCommodity" onclick="closeModal('modalCommodity')">
+  <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 950px;">
+    <button class="modal-close" onclick="closeModal('modalCommodity')">&times;</button>
+    <div style="font-size: 1.5rem; font-weight: 800; color: white;">¿Por qué IA commodity y no desarrollo propio?</div>
+    <div style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.25rem;">Contra-propuesta: "¿Por qué pagar IA si sos senior y podés escribir los algoritmos propios?"</div>
+
+    <!-- Tabla comparativa -->
+    <table class="modal-table" style="margin-top: 1.5rem;">
+      <thead>
+        <tr><th>Argumento</th><th style="color: #34d399;">IA Commodity (Gemini/Claude)</th><th style="color: #f87171;">Parser propio</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight: 600;">Costo</td>
+          <td style="color: #34d399;">USD 2,52/mes (hoy) → USD 30/mes a 50k fact</td>
+          <td style="color: #f87171;">500-1.500 hs senior = USD 25k-150k. Payback: 70-400 años</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Mejora continua</td>
+          <td style="color: #34d399;">Gemini 2.0 → 3.0, Claude, GPT-5 mejoran sin tocar código. +2-5 puntos accuracy cada 6-12 meses, gratis.</td>
+          <td style="color: #f87171;">Queda congelado en su accuracy. Cada nueva variante de factura = un ticket. Cada cambio de ARCA = un sprint.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Long tail (20-30%)</td>
+          <td style="color: #34d399;">QR borroso, foto diagonal, ticket térmico, PDF escaneado — resuelto por el modelo</td>
+          <td style="color: #f87171;">= replicar Amazon Textract. 500+ ingenieros × 5+ años. No es una pelea que tiene sentido dar.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Bus factor</td>
+          <td style="color: #34d399;">Bus factor ∞ (Google/Anthropic/OpenAI mantienen el servicio)</td>
+          <td style="color: #f87171;">Bus factor 1. Se va la persona, se va el parser. El directorio aprueba contrataciones para mantener algo que antes se auto-mantenía.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Build vs Buy</td>
+          <td style="color: #34d399;">Parsing NO es core de CIAF. CIAF vende asesoría financiera. No construís tu propio Postgres.</td>
+          <td style="color: #f87171;">Invertir USD 25k-150k en algo que no es el negocio y que el cliente no percibe.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 600;">Diseño</td>
+          <td style="color: #34d399;">Abstraer detrás de interfaz. Si aparece sub-problema, enchufar custom detrás de la misma abstracción.</td>
+          <td style="color: #f87171;">Solución monolítica. Difícil de reemplazar parcialmente. Deuda técnica permanente.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Detalle numérico -->
+    <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(192,132,252,0.05); border: 1px solid rgba(192,132,252,0.3); border-radius: 0.75rem;">
+      <div style="font-weight: 700; color: #c084fc; font-size: 0.85rem; margin-bottom: 0.5rem;">El costo del LLM no es el gasto, es la negligencia de no usarlo</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.7;">
+          <div><strong style="color: #34d399;">Commodity (escala):</strong></div>
+          <div>4.200 fact/mes × USD 0,0006 = <strong>USD 2,52/mes</strong></div>
+          <div>50.000 fact/mes (techo 3 años) = USD 30/mes</div>
+          <div>500.000 fact/mes (todo San Juan) = USD 300/mes</div>
+          <div style="margin-top: 0.5rem; color: #94a3b8; font-style: italic;">El gasto de CIAF en café es mayor.</div>
+        </div>
+        <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.7;">
+          <div><strong style="color: #f87171;">Parser propio:</strong></div>
+          <div>Desarrollo: 500-1.500 hs senior</div>
+          <div>A USD 50-100/hs = USD 25.000-150.000</div>
+          <div>Para ahorrar USD 30/mes = USD 360/año</div>
+          <div style="margin-top: 0.5rem; color: #f87171; font-weight: 600;">Payback: 70-400 años. Ninguna empresa razonable lo aprueba.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accuracy -->
+    <div style="margin-top: 1rem; padding: 1rem; background: rgba(251,191,36,0.05); border: 1px solid rgba(251,191,36,0.3); border-radius: 0.75rem;">
+      <div style="font-weight: 700; color: #fbbf24; font-size: 0.85rem; margin-bottom: 0.5rem;">El riesgo de accuracy es asimétrico y contra vos</div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6;">
+        Un parser propio empieza en 60-70% accuracy y subirlo a 95% cuesta 10x más trabajo. De 95% a 98% cuesta 100x más. La curva es no-lineal y cruel. El LLM commodity te da 93-96% out-of-the-box y sube solo con cada versión. Cada punto de accuracy perdido es un error de carga, un ticket de soporte, un cliente enojado y posiblemente una <strong>contingencia fiscal</strong>.
+      </div>
+    </div>
+
+    <!-- Bus factor para directorio -->
+    <div style="margin-top: 1rem; padding: 1rem; background: rgba(96,165,250,0.05); border: 1px solid rgba(96,165,250,0.3); border-radius: 0.75rem;">
+      <div style="font-weight: 700; color: #60a5fa; font-size: 0.85rem; margin-bottom: 0.5rem;">Para el directorio: gobernanza corporativa</div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6;">
+        Si construís el parser custom y mañana dejás CIAF — por cualquier razón — el sistema queda sin mantenedor. El código que vos entendés es opaco para cualquier reemplazo. Con commodity, el sistema sigue operando sin vos. <strong>El bus factor es 1 con parser propio; es infinito con commodity.</strong> Este es un argumento de gobierno corporativo, no técnico, y es el que el directorio va a entender mejor que cualquier otro.
+      </div>
+    </div>
+
+    <!-- Diseño correcto -->
+    <div style="margin-top: 1rem; padding: 1rem; background: rgba(52,211,153,0.05); border: 2px solid rgba(52,211,153,0.4); border-radius: 0.75rem;">
+      <div style="font-weight: 700; color: #34d399; font-size: 0.9rem; margin-bottom: 0.5rem;">Diseño correcto: abstraer, no elegir</div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6;">
+        La pregunta "Gemini o propio" es un falso dilema. El diseño correcto es abstraer el parser detrás de una interfaz y empezar con commodity. Si eventualmente aparece un sub-problema muy específico, ahí implementás algo custom solo para ese caso y lo enchufás detrás de la interfaz. La arquitectura no te obliga a elegir hoy; te permite <strong>postergar la decisión hasta tener datos</strong>. Eso es buena ingeniería senior.
+      </div>
+    </div>
+
+    <!-- Síntesis -->
+    <div style="margin-top: 1.5rem; padding: 1rem; border-top: 2px solid rgba(148,163,184,0.2);">
+      <div style="font-size: 0.9rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">Síntesis</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+        CIAF no construye la central eléctrica. CIAF la enchufa y vende asesoría financiera. El parser es un servicio commodity — el activo defendible es el feedback loop de mapeos contables, no el OCR.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================ MODAL · MOAT REAL ================ -->
+<div class="modal-overlay" id="modalMoat" onclick="closeModal('modalMoat')">
   <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 900px;">
-    <button class="modal-close" onclick="closeModal('modalFases')">&times;</button>
-    <div style="font-size: 1.5rem; font-weight: 800; color: white;">Plan de ejecución por segmento</div>
-    <div style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.25rem;">4 fases · 32 semanas · cada fase suma un segmento de clientes</div>
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+      <div>
+        <div style="font-size: 1.5rem; font-weight: 900; color: #f1f5f9;">Los 5 moats de CIAF</div>
+        <div style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.25rem;">Si se commoditiza en 12 meses, aquí está la ventaja real.</div>
+      </div>
+      <button onclick="closeModal('modalMoat')" style="background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;">✕</button>
+    </div>
 
-    <div style="margin-top: 1.5rem;">
-      <!-- Fase 0 -->
-      <div style="padding: 1rem; background: rgba(96,165,250,0.05); border: 1px solid rgba(96,165,250,0.3); border-radius: 0.75rem; margin-bottom: 0.75rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <div style="color: #60a5fa; font-weight: 800; font-size: 0.9rem;">FASE 0 — 🍽️ Piloto Parador (semanas 1-6)</div>
-          <span class="mockup-badge" style="background: rgba(96,165,250,0.2); color: #60a5fa;">PILOTO</span>
+    <!-- Qué se commoditiza y qué no -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1.5rem; border: 1px solid rgba(34,211,238,0.2);">
+      <div style="font-size: 0.85rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.75rem;">QUÉ SE COMMODITIZA Y QUÉ NO</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.5rem;">SE COMMODITIZA</div>
+          <div style="font-size: 0.85rem; color: #64748b; line-height: 1.8; text-decoration: line-through;">El OCR y extracción de campos</div>
+          <div style="font-size: 0.85rem; color: #64748b; line-height: 1.8; text-decoration: line-through;">La consulta a ARCA</div>
+          <div style="font-size: 0.85rem; color: #64748b; line-height: 1.8; text-decoration: line-through;">La clasificación contable básica</div>
+          <div style="font-size: 0.85rem; color: #64748b; line-height: 1.8; text-decoration: line-through;">El bot de WhatsApp genérico</div>
+          <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.5rem;">Cualquiera con API keys de Gemini y un backend hace esto en 3 meses.</div>
         </div>
-        <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
-          <div><strong>Cliente:</strong> Parque / Las Invernadas (200 fact/mes, Contabilium + Toteat)</div>
-          <div><strong>Scope:</strong> Bot WhatsApp 1 número · 1 sucursal · 20 proveedores principales</div>
-          <div><strong>Tiempo liberado:</strong> 14 hs/mes (de 17 hs manual a 3 hs auditoría)</div>
-          <div><strong>Criterio éxito:</strong> 80% auto · &lt;5% error crítico · NPS encargado ≥8</div>
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.5rem;">NO SE COMMODITIZA</div>
+          <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.8;">✦ El dato cruzado entre fuentes</div>
+          <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.8;">✦ El conocimiento sectorial</div>
+          <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.8;">✦ El análisis pre-digerido</div>
+          <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.8;">✦ La relación humana con el cliente</div>
+          <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.8;">✦ El compliance argentino profundo por provincia y por régimen</div>
         </div>
       </div>
+    </div>
 
-      <!-- Fase 1 -->
-      <div style="padding: 1rem; background: rgba(52,211,153,0.05); border: 1px solid rgba(52,211,153,0.2); border-radius: 0.75rem; margin-bottom: 0.75rem;">
-        <div style="color: #34d399; font-weight: 800; font-size: 0.9rem;">FASE 1 — 🍽️ Gastronómico completo (semanas 7-14)</div>
-        <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
-          <div><strong>Suma:</strong> Del Parque, Ancestral, Tagore, Circo Bar &amp; Grill, Mauri, Bonafide, Buffet, Lorsani</div>
-          <div><strong>Integra:</strong> Maxirest · Fudo · Toteat · Bistrosoft · Gestión Cervecera</div>
-          <div><strong>Acumulado:</strong> 10 clientes · 2.750 fact/mes</div>
-          <div><strong>Tiempo liberado:</strong> 195 hs/mes (de 229 hs manual a 34 hs auditoría)</div>
-        </div>
+    <!-- Moat 1 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1rem; border-left: 3px solid #22d3ee;">
+      <div style="font-size: 0.7rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.25rem;">MOAT 1 — MAYOR PROFUNDIDAD</div>
+      <div style="font-size: 1rem; font-weight: 800; color: #f1f5f9; margin-bottom: 0.5rem;">Benchmarking sectorial propietario</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+        Con 10 clientes gastronómicos en San Juan tenés una muestra que nadie más tiene. Food cost promedio del cluster, margen EBITDA sectorial, precio medio de insumos clave, ratio de merma, rotación de mozos, estacionalidad de ticket promedio.
       </div>
-
-      <!-- Fase 2 -->
-      <div style="padding: 1rem; background: rgba(251,191,36,0.05); border: 1px solid rgba(251,191,36,0.2); border-radius: 0.75rem; margin-bottom: 0.75rem;">
-        <div style="color: #fbbf24; font-weight: 800; font-size: 0.9rem;">FASE 2 — 🏪🏭 Servicios, Comercio + Industrial (semanas 15-22)</div>
-        <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
-          <div><strong>Servicios y Comercio (7):</strong> AXS, Óptica LIC, Santa Clara, El Almendro, Don Américo, Almacén de Barrio, AN</div>
-          <div><strong>Industrial y Logística (5):</strong> FRAM, De Los Andes, Nuevo Cuyo, YPF, Danpe Sal</div>
-          <div><strong>Integra:</strong> Odoo · Contabilium · Dragonfish</div>
-          <div><strong>Acumulado:</strong> 22 clientes · 4.000 fact/mes</div>
-          <div><strong>Tiempo liberado:</strong> +88 hs/mes (total acumulado: 283 hs/mes)</div>
-        </div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6; margin-top: 0.5rem;">
+        Outputs: <em>"Tu food cost está 4 puntos arriba del cluster gastro sanjuanino"</em> o <em>"tu proveedor de carne te cobra 11% más que el promedio"</em>. Información que el cliente no puede comprar en ningún lado y que mejora mientras más clientes tengas. <strong>Network effect real.</strong>
       </div>
+      <div style="font-size: 0.8rem; color: #22d3ee; margin-top: 0.5rem;">Es el tipo de dato por el que una cámara empresarial o un banco pueden llegar a pagar aparte.</div>
+    </div>
 
-      <!-- Fase 3 -->
-      <div style="padding: 1rem; background: rgba(192,132,252,0.05); border: 1px solid rgba(192,132,252,0.2); border-radius: 0.75rem; margin-bottom: 0.75rem;">
-        <div style="color: #c084fc; font-weight: 800; font-size: 0.9rem;">FASE 3 — 🏔️ Turismo + Expansión a nuevos nichos (semanas 23-32)</div>
-        <div style="color: #e2e8f0; font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.7;">
-          <div><strong>Turismo y Aventura (3):</strong> Rustik Aventura, Ushuaia Aventura, Oeste San Juan</div>
-          <div><strong>Nuevos nichos:</strong> Minería/EPCM · E-commerce (Tiendanube/ML) · HR Tech (Humand)</div>
-          <div><strong>Acumulado:</strong> 25+ clientes · 4.200+ fact/mes</div>
-          <div><strong>Tiempo liberado:</strong> +14 hs/mes (total acumulado: 297 hs/mes = 1,7 FTE)</div>
-        </div>
+    <!-- Moat 2 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1rem; border-left: 3px solid #22d3ee;">
+      <div style="font-size: 0.7rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.25rem;">MOAT 2</div>
+      <div style="font-size: 1rem; font-weight: 800; color: #f1f5f9; margin-bottom: 0.5rem;">Integraciones profundas en todas las capas transaccionales</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+        No ganás por tener una integración; ganás por tener el stack completo integrado: POS (Toteat/Fudo/Maxirest), procesadores (Getnet/MP), compras (facturas por WhatsApp), bancos, sueldos, ARCA, Contabilium.
+      </div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6; margin-top: 0.5rem;">
+        Cada integración adicional sube el switching cost geométricamente. <strong>Cuando un cliente tiene 6 cosas conectadas, cambiarte de proveedor le cuesta un trimestre de trabajo.</strong>
+      </div>
+    </div>
+
+    <!-- Moat 3 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1rem; border-left: 3px solid #22d3ee;">
+      <div style="font-size: 0.7rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.25rem;">MOAT 3</div>
+      <div style="font-size: 1rem; font-weight: 800; color: #f1f5f9; margin-bottom: 0.5rem;">Vertical expertise argentino profundo</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+        IIBB provincial (24 jurisdicciones con reglas distintas), regímenes especiales turísticos, UTHGRA con sus particularidades, Ley de Cervecería Artesanal para Ancestral, controladores fiscales, Transferencias 3.0.
+      </div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6; margin-top: 0.5rem;">
+        Esto se acumula en el producto como reglas, alertas pre-configuradas y mappings. <strong>Un competidor horizontal como Alegra o Xubio nunca llega a este nivel de profundidad</strong> porque su negocio les exige cubrir toda Latinoamérica, no perfeccionar Argentina.
+      </div>
+    </div>
+
+    <!-- Moat 4 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1rem; border-left: 3px solid #22d3ee;">
+      <div style="font-size: 0.7rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.25rem;">MOAT 4</div>
+      <div style="font-size: 1rem; font-weight: 800; color: #f1f5f9; margin-bottom: 0.5rem;">Outputs terminados, no dashboards crudos</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+        La commodity es "dashboard con gráficos". El moat es entregar un PDF ejecutivo de 1 página que dice: <em>"Cerraste el mes con X, margen cayó 2pp por aumento de proveedores, recomiendo renegociar con A y B, tu stock de Y está sobreproyectado."</em>
+      </div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6; margin-top: 0.5rem;">
+        Eso es IA + domain expertise + plantilla sectorial. <strong>No es commodity hoy ni lo será pronto</strong>, porque no depende solo del modelo, depende del conocimiento del vertical.
+      </div>
+    </div>
+
+    <!-- Moat 5 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1rem; border-left: 3px solid #22d3ee;">
+      <div style="font-size: 0.7rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.25rem;">MOAT 5</div>
+      <div style="font-size: 1rem; font-weight: 800; color: #f1f5f9; margin-bottom: 0.5rem;">Distribución vía contador matriculado</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+        El software se commoditiza; la relación de confianza no. CIAF tiene 29 relaciones activas. Cada nuevo feature se distribuye por un canal que un SaaS puro no tiene.
+      </div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6; margin-top: 0.5rem;">
+        El modelo correcto es <strong>"agente comercial embebido + plataforma"</strong>, no "plataforma sola". Eso es también el argumento para que CIAF y LaravelCiaf sean un solo producto: el canal y la tecnología tienen que ser el mismo negocio.
+      </div>
+    </div>
+
+    <!-- Distribución 297 hs -->
+    <div style="background: rgba(34,211,238,0.1); border-radius: 0.75rem; padding: 1.25rem; border: 1px solid rgba(34,211,238,0.3);">
+      <div style="font-size: 0.85rem; font-weight: 700; color: #22d3ee; margin-bottom: 0.75rem;">DÓNDE PONER LAS 297 HORAS LIBERADAS</div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6;">
+        <strong>60%</strong> en construir los moats 1 y 4 (benchmarking sectorial y outputs ejecutivos).<br>
+        <strong>40%</strong> en profundizar integraciones (moat 2).
+      </div>
+      <div style="font-size: 0.85rem; color: #fb7185; margin-top: 0.75rem; font-weight: 600;">
+        No en vender más horas de consultoría genérica ni en contratar nuevos clientes sin producto defendible.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================ MODAL · NO CONSTRUIR STOCK / ERP / SOFTWARE A MEDIDA ================ -->
+<div class="modal-overlay" id="modalNoERP" onclick="closeModal('modalNoERP')">
+  <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 900px;">
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+      <div>
+        <div style="font-size: 1.5rem; font-weight: 900; color: #f1f5f9;">12 argumentos para NO construir stock, ERPs ni software a medida</div>
+        <div style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.25rem;">Decisión estratégica ordenada por peso.</div>
+      </div>
+      <button onclick="closeModal('modalNoERP')" style="background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;">✕</button>
+    </div>
+
+    <!-- Argumento 1 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">1. ARGUMENTO ECONÓMICO DE SCOPE</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">Construir un ERP te pone a competir con Contabilium, Odoo, Xubio, Tango — empresas con <strong style="color: #e2e8f0;">10-100x más recursos</strong>, 5-15 años de deuda técnica resuelta, equipos de 50-500 personas. Es una guerra de desgaste donde el defensor incumbente siempre gana. <strong style="color: #34d399;">Integrarse con ellos los convierte en aliados, no enemigos.</strong></div>
+    </div>
+
+    <!-- Argumento 2 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">2. TIME-TO-MARKET</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">Un módulo de stock serio son <strong style="color: #e2e8f0;">18-36 meses</strong> de desarrollo. Una integración con Toteat/Fudo son <strong style="color: #e2e8f0;">2-4 semanas</strong>. El ratio es 40x y no se recupera nunca.</div>
+    </div>
+
+    <!-- Argumento 3 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">3. SUPERFICIE REGULATORIA</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">Un ERP argentino implica: facturación electrónica (6 tipos de comprobantes), IIBB de 24 jurisdicciones, Libro IVA Digital, retenciones y percepciones multi-provincia, liquidación laboral con 5 CCTs, actualización inflacionaria. Cada capa es un agujero de deuda regulatoria. <strong style="color: #e2e8f0;">LaravelCiaf no tiene estructura para mantener una sola de esas áreas.</strong></div>
+    </div>
+
+    <!-- Argumento 4 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">4. SWITCHING COST INVERTIDO</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">Si un cliente ya tiene Contabilium, construir ERP propio significa pedirle que migre. Es comercialmente suicida. <strong style="color: #34d399;">Integrarse es "te sumo capacidades", no "te reemplazo".</strong></div>
+    </div>
+
+    <!-- Argumento 5 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">5. ALINEACIÓN CON CIAF</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">Si LaravelCiaf construye ERP propio, compite con el stack que CIAF recomienda (Contabilium, Odoo, Toteat). Queda en <strong style="color: #e2e8f0;">conflicto de intereses explícito</strong>. Mantenerse en capa de integración + análisis mantiene ambos proyectos alineados.</div>
+    </div>
+
+    <!-- Argumento 6 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">6. MÁRGENES</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">ERPs horizontales tienen márgenes cada vez más apretados (Contabilium y Xubio compiten en precio). El vertical SaaS con foco tiene <strong style="color: #e2e8f0;">márgenes 3-5x más altos</strong>. Diferencia entre vender la PC y vender el software que corre en ella.</div>
+    </div>
+
+    <!-- Argumento 7 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">7. VALUACIÓN</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">"Plataforma de integraciones con capa de análisis" = múltiplos de <strong style="color: #e2e8f0;">5-10x revenue</strong>. "Otro ERP argentino" = 1-3x revenue. Esto fija el techo comercial incluso sin buscar inversión.</div>
+    </div>
+
+    <!-- Argumento 8 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">8. TESIS DE UNBUNDLING</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">La ola B2B en LATAM es desagregar: MercadoPago no construyó un ERP, se integró con todos. Ualá no construyó un banco core, se integró. Tiendanube no construyó ERP, se integró. <strong style="color: #e2e8f0;">El patrón es consistente.</strong></div>
+    </div>
+
+    <!-- Argumento 9 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">9. STOCK ESPECÍFICAMENTE</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">Stock requiere hardware (lectores, balanzas, impresoras de etiquetas), depósitos, lotes, FEFO, mermas, inventarios rotativos. Toteat, Fudo y Maxirest llevan años construyendo esto. <strong style="color: #34d399;">Sumar valor es ofrecer la capa de análisis encima:</strong> <em>"tu rotación de X está lenta, el cluster rota 3x más rápido"</em>.</div>
+    </div>
+
+    <!-- Argumento 10 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">10. SOFTWARE A MEDIDA ESPECÍFICAMENTE</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">Cada proyecto custom no escala y compite por los mismos recursos que el producto. <strong style="color: #e2e8f0;">Mezclar modelo de consultoría con modelo de producto destruye a ambos.</strong> Los estudios de caso argentinos terminaron casi siempre cerrando una de las dos líneas. El foco gana.</div>
+    </div>
+
+    <!-- Argumento 11 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">11. DATOS VS HERRAMIENTAS</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">El valor defendible no está en tener la herramienta; está en tener los <strong style="color: #e2e8f0;">datos cruzados</strong> que la herramienta genera. Construir una herramienta más no te da datos, te da deuda. Integrar con las existentes te da acceso a datos que no generás vos. Es apalancamiento.</div>
+    </div>
+
+    <!-- Argumento 12 -->
+    <div style="background: rgba(30,41,59,0.5); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid #fb7185;">
+      <div style="font-size: 0.8rem; font-weight: 700; color: #fb7185;">12. ARGUMENTO HISTÓRICO</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-top: 0.25rem;">Contá los ERPs argentinos exitosos construidos por equipos de menos de 20 personas en los últimos 10 años. <strong style="color: #e2e8f0;">La lista es casi vacía.</strong> Los que tuvieron éxito llevan 15+ años, tienen 50+ personas y capital paciente. LaravelCiaf no tiene ninguna de las tres cosas y no las necesita para ganar en su estrategia actual.</div>
+    </div>
+
+    <!-- Contra-argumento -->
+    <div style="background: rgba(251,113,133,0.1); border-radius: 0.75rem; padding: 1.25rem; margin-top: 0.5rem; border: 1px solid rgba(251,113,133,0.3);">
+      <div style="font-size: 0.85rem; font-weight: 700; color: #fb7185; margin-bottom: 0.5rem;">CONTRA-ARGUMENTO TÍPICO DEL DIRECTORIO</div>
+      <div style="font-size: 0.85rem; color: #94a3b8; line-height: 1.6;">
+        <em>"Pero si construimos stock propio cobramos la renta del ERP encima de la conciliación."</em>
+      </div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6; margin-top: 0.5rem;">
+        <strong>Es falso:</strong> perdés el partner (Toteat deja de integrarse con vos si competís), perdés al cliente (no quiere migrar), y mientras tanto Contabilium lanza algo que vos todavía no tenés. La renta hipotética nunca se captura porque no llegás a producto vendible antes de quedarte sin pista.
+      </div>
+    </div>
+
+    <!-- Conclusión -->
+    <div style="background: rgba(34,211,153,0.1); border-radius: 0.75rem; padding: 1.25rem; margin-top: 1rem; border: 1px solid rgba(34,211,153,0.3);">
+      <div style="font-size: 0.85rem; font-weight: 700; color: #34d399; margin-bottom: 0.5rem;">ESTRATEGIA CORRECTA</div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.6;">
+        Ser la <strong>capa transaccional + de análisis</strong> que cruza todas las herramientas existentes, no agregar una herramienta más a un mercado ya saturado.
       </div>
     </div>
   </div>
